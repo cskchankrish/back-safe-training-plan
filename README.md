@@ -1,16 +1,17 @@
 # Rebuild & Build: two-year training plans
 
-Standalone static site hosted with Vercel. One page, three plans (switch in Settings):
+Standalone static site hosted with Vercel. One page, four plans (switch in Settings):
 
 - **Back-safe**: Calm → Restart → Rebuild, then six 16-week cycles of Strength base, Hypertrophy and Athletic power. Daily back and leg check-ins drive green/amber/red guidance, a back- and side-extension ladder rebuilds the strained muscles, and barbell back squats, barbell RDLs and running sprints unlock only after the barbell gate on the Back care tab (the first 6 barbell sessions are always a gentle intro). No deadlifts.
 - **Build (2-year)**: the same two-year structure for any healthy adult, without the back-care work: a Start phase to learn the lifts, a 6-week Foundation, then the same six cycles built on the back squat, bench press, RDL from the rack, overhead press and pull-ups, with sprints, jumps, bounds, throws and a progressive core plan. Five main days plus an optional sixth. No deadlifts.
 - **Build + Neck care**: the Build plan for people with long-lasting neck pain. Adds a daily 10-minute Neck Care routine (chin tucks, range of motion, upper-back mobility, stretches), a daily neck check-in that drives green/amber/red guidance, a six-step neck strength ladder, a neck setup cue on every lift that can load the neck, and automatic amber-day swaps (machines instead of a bar on the shoulders, supported pressing instead of the barbell overhead press, no hanging, sprints or jumps).
+- **Knee to marathon**: for patellar (or quadriceps) tendon pain, about a year from a sore knee to a full marathon. Settle (2 weeks of isometric holds, hip and calf work, cycling), Strength (6 weeks of heavy slow resistance), Spring (4 weeks of hops, skips and walk-runs), Run base (8 weeks), Build (10 weeks, ending with a half marathon) and Marathon (18 weeks, long runs up to 32 km, a 3-week taper and race day), then Maintain. A daily knee check-in drives green/amber/red guidance with per-exercise swaps, and gates at the end of Settle, Strength and Spring decide when to move on; "Not yet: repeat the last week" re-runs that week and moves everything after it.
 
 Flexible scheduling on every plan:
 
 - **Pick any session**: from Rebuild/Foundation onwards, the Today tab shows the week's seven sessions (rest day included) as cards. Pick any one for the day; finished ones grey out. Turn it off in Settings for the fixed weekday order.
 - **Skip a day**: "Skip today" (or the missed-yesterday banner) first uses up the week's rest day, so the other sessions stay in the week and the next week still starts on time. Only when the rest day is already taken (or in the fixed-order phases) does it push the session and the rest of the plan back one day.
-- **Travel days**: mark a trip (Today tab or Settings). The plan pauses for those days and resumes where you left off the day after; block end dates move with it.
+- **Travel days**: mark a trip (Today tab or Settings). The plan pauses for those days and resumes where you left off the day after; block end dates move with it. Each travel day has a no-gym session for a pull-up bar, dip bar and bands, rotating upper body, legs and core, Cindy (20-minute AMRAP) and rest; you can pick a different one for any day. The knee plan rotates knee strength and a run or walk instead.
 
 All plans rotate accessories and progress core and athletic work from cycle to cycle, deload in the last week of every block, and re-test benchmarks at the end of each cycle.
 

@@ -2877,6 +2877,304 @@ const FAQ_NECK = [
 ];
 
 /* ===== App ===== */
+
+/* ===== Knee: patellar tendon rehab, return to running, then a marathon ===== */
+CATS.splice(1, 0, ['knee', 'Knee care']);
+Object.assign(EX, {
+  spanish: { n: 'Spanish squat hold', c: 'knee', m: 'Quads, patellar tendon', eq: 'Heavy band or strap looped behind both knees and around a post', log: 't',
+    cues: ['Loop a strong band behind both knees and anchor it to a post or rack at knee height.', 'Step back until it is tight, then sit back into a squat with your shins vertical and your weight in your heels.', 'Hold at about 70% effort for 45 s. Pain should stay at 3/10 or less, and usually eases as you hold.'],
+    avoid: 'Letting the knees drift forward over the toes, or holding so hard that pain climbs.' },
+  legext_iso: { n: 'Leg-extension hold', c: 'knee', m: 'Quads, patellar tendon', eq: 'Leg-extension machine', log: 't',
+    cues: ['Set the machine so your knee bends to about 60°.', 'Push up against a weight you could lift about 8 times and hold the bend still for 45 s.', 'Rest 2 min between holds. Pain should stay at 3/10 or less.'],
+    avoid: 'Moving the weight: this is a still hold.' },
+  decline: { n: 'Single-leg decline squat', c: 'knee', m: 'Quads, patellar tendon', eq: 'Slant board or a 25° wedge (plates under the heels)', log: 'r',
+    cues: ['Stand on one leg on the slope, heel higher than the toes.', 'Lower over 3 s to about 60° of knee bend, knee over the middle of the foot.', 'Push back up with both legs if needed and lower again on one.'],
+    avoid: 'The knee caving in, or going deeper than the pain rule allows.' },
+  stepdown: { n: 'Slow step-down', c: 'knee', m: 'Quads, glute medius, knee control', eq: 'Step or box, 15–25 cm', log: 'r',
+    cues: ['Stand on the step on one leg.', 'Lower the other heel to the floor over 3 s, hips level and knee over the second toe.', 'Tap the heel lightly and stand back up.'],
+    avoid: 'The hip dropping or the knee drifting inward.' },
+  calf_sl: { n: 'Single-leg calf raise', c: 'legs', m: 'Calves, Achilles tendon', eq: 'Step; dumbbell or backpack for load', log: 'wr',
+    cues: ['Ball of one foot on the edge of a step, light fingertip support.', 'Rise as high as you can, then lower for 3 s into a full stretch.', 'Pause 1–2 s at the bottom without bouncing.'],
+    avoid: 'Rolling out to the little toe, or bouncing out of the bottom.' },
+  slrdl: { n: 'Single-leg Romanian deadlift', c: 'legs', m: 'Hamstrings, glutes, balance', eq: 'Dumbbell, kettlebell or backpack', log: 'wr',
+    cues: ['Stand on one leg with a soft knee and the weight in the opposite hand.', 'Hinge at the hip until you feel a hamstring stretch, back flat and hips square.', 'Drive the hip forward to stand tall.'],
+    avoid: 'Rounding the back or twisting the hips open.' },
+  slbridge: { n: 'Single-leg glute bridge', c: 'legs', m: 'Glutes, hamstrings', eq: 'Floor; bench to make it harder', log: 'r',
+    cues: ['Lie on your back, one foot flat, other knee pulled toward the chest.', 'Push through the heel and lift the hips until they are level with the knee.', 'Hold 1 s at the top and lower slowly.'],
+    avoid: 'Arching the lower back or letting the hips tilt.' },
+  pogo: { n: 'Pogo hops', c: 'athletic', m: 'Calves, Achilles and patellar tendons (spring)', eq: 'Firm, flat floor', log: 'r',
+    cues: ['Small, quick hops off the balls of the feet with fairly stiff ankles and knees.', 'Spend as little time on the ground as possible.', 'Stay quiet: land softly and in rhythm.'],
+    avoid: 'Big, deep landings, or hopping on through pain above 3/10.' },
+  askip: { n: 'Skipping and A-skips', c: 'athletic', m: 'Running rhythm, hip flexors, calves', eq: '20–30 m of flat ground', log: 'x',
+    cues: ['Skip with a quick, light rhythm, driving the knee to hip height.', 'Land under your hips on the ball of the foot.', 'Arms swing opposite to the legs.'],
+    avoid: 'Reaching out in front with the foot.' },
+  hop_sl: { n: 'Hop and stick', c: 'athletic', m: 'Knee control, landing strength', eq: 'Flat floor', log: 'r',
+    cues: ['Hop and land softly, holding the landing still for 2 s.', 'Knee over the middle of the foot, hips level.', 'Two legs first; single-leg hops when the plan says so.'],
+    avoid: 'Knee caving in on landing, or stiff, noisy landings.' },
+  walkrun: { n: 'Walk-run intervals', c: 'athletic', m: 'Return to running', eq: 'Flat route or treadmill', log: 'run',
+    cues: ['Jog at an easy, chatty pace, then walk briskly for the walk breaks.', 'Take short, quick steps, landing under your hips.', 'Stop and walk home if pain passes 3/10.'],
+    avoid: 'Hills, cambered roads and speed in this phase.' },
+  run: { n: 'Easy run', c: 'athletic', m: 'Aerobic base', eq: 'Road, trail or treadmill', log: 'run',
+    cues: ['Easy means you can talk in full sentences: about 3–4 out of 10 effort.', 'Short, quick steps: about 5–10% more steps a minute than feels natural lowers knee load.', 'Run tall and relaxed, landing under your hips.'],
+    avoid: 'Turning easy runs into hard ones. Most of your running should feel easy.' },
+  longrun: { n: 'Long run', c: 'athletic', m: 'Endurance, fuelling practice', eq: 'Road or trail route with water', log: 'run',
+    cues: ['Start slower than you think and keep it conversational.', 'For runs over 90 min, take 30–60 g of carbohydrate an hour from about 40 min, the way you will on race day.', 'Practise your race shoes, kit and drinks on long runs.'],
+    avoid: 'Adding distance on an amber knee day.' },
+  tempo: { n: 'Quality run', c: 'athletic', m: 'Lactate threshold, speed', eq: 'Flat road, track or treadmill', log: 'run',
+    cues: ['Warm up 15 min easy, cool down 10 min easy.', 'Tempo: comfortably hard, a few words at a time. 10K pace: hard but even.', 'Marathon pace: the pace you plan to race at.'],
+    avoid: 'Starting the first repeat too fast.' },
+  strides: { n: 'Strides', c: 'athletic', m: 'Running form, leg speed', eq: 'Flat 80–100 m', log: 'x',
+    cues: ['After an easy run, build up over 20 s to about 85% of your top speed, then ease off.', 'Stay relaxed and tall, quick feet.', 'Walk back to the start between strides.'],
+    avoid: 'Sprinting flat out.' },
+  pikepush: { n: 'Pike push-up', c: 'push', m: 'Shoulders, triceps', eq: 'Floor; chair or bed for the feet', log: 'r',
+    cues: ['Hands shoulder-width, hips high so the body makes an upside-down V.', 'Lower the top of the head toward the floor between your hands.', 'Press back up. Feet on a chair or bed makes it harder.'],
+    avoid: 'Flaring the elbows straight out to the sides.' },
+  bandrow: { n: 'Band row', c: 'pull', m: 'Upper back, lats', eq: 'Band anchored to a bar, door or post', log: 'r',
+    cues: ['Anchor the band at chest height and step back until it is tight.', 'Row the handles to your lower ribs, squeezing the shoulder blades together.', 'Hold 1 s and return slowly.'],
+    avoid: 'Shrugging or leaning back to cheat the rep.' },
+  bandlat: { n: 'Band lateral raise', c: 'arms', m: 'Side delts', eq: 'Light band under the feet', log: 'r',
+    cues: ['Stand on the band, ends in each hand.', 'Raise the arms out to the sides to shoulder height, elbows soft.', 'Lower in 2 s.'],
+    avoid: 'Shrugging the shoulders up to the ears.' },
+  bandface: { n: 'Band face pull', c: 'pull', m: 'Rear delts, upper back', eq: 'Band anchored at face height', log: 'r',
+    cues: ['Pull the band toward your forehead, hands finishing beside the ears.', 'Rotate the knuckles back at the end.', 'Return slowly.'],
+    avoid: 'Leaning back or pulling with the lower back.' },
+  bandcurl: { n: 'Band curl', c: 'arms', m: 'Biceps', eq: 'Band under the feet', log: 'r',
+    cues: ['Stand on the band, palms up.', 'Curl to the shoulders, elbows pinned to your sides.', 'Squeeze 2 s at the top, lower slowly.'],
+    avoid: 'Swinging the body.' },
+  bandpush: { n: 'Band triceps pushdown', c: 'arms', m: 'Triceps', eq: 'Band anchored high (top of a door or the pull-up bar)', log: 'r',
+    cues: ['Elbows by your sides, forearms up.', 'Push down until the arms are straight and squeeze.', 'Return slowly to just above 90°.'],
+    avoid: 'Letting the elbows drift forward.' },
+  cindy: { n: 'Cindy (20 min AMRAP)', c: 'athletic', m: 'Whole body, conditioning', eq: 'Pull-up bar, floor', log: 'r',
+    cues: ['Each round: 5 pull-ups, 10 push-ups, 15 air squats.', 'Do as many rounds as you can in 20 min at a steady pace you can hold.', 'Break the pull-ups into smaller sets early, before you fail a rep.'],
+    avoid: 'Sprinting the first 5 minutes and grinding the rest.' },
+});
+FIGS.spanish = FIGS.wallsit; FIGS.legext_iso = FIGS.legext; FIGS.decline = FIGS.goblet; FIGS.stepdown = FIGS.bss;
+FIGS.calf_sl = FIGS.calf_stand; FIGS.slrdl = FIGS.dbrdl; FIGS.slbridge = FIGS.bridge; FIGS.pogo = FIGS.boxjump; FIGS.askip = FIGS.sprint;
+FIGS.hop_sl = FIGS.latbound; FIGS.walkrun = FIGS.sprint; FIGS.run = FIGS.sprint; FIGS.longrun = FIGS.sprint; FIGS.tempo = FIGS.sprint; FIGS.strides = FIGS.sprint;
+FIGS.pikepush = FIGS.pushup; FIGS.bandrow = FIGS.cablerow; FIGS.bandlat = FIGS.latraise; FIGS.bandface = FIGS.facepull; FIGS.bandcurl = FIGS.dbcurl; FIGS.bandpush = FIGS.pushdown; FIGS.cindy = FIGS.pullup;
+
+WARM.knee = [{ x: 'bike', rx: '5 min easy' }, { t: 'Leg swings and ankle circles', rx: '10 each way, each leg' }, { x: 'spanish', rx: '2 × 45 s at about 50% effort: tendon warm-up' }, { t: 'Ramp-up sets', rx: '2 lighter sets of your first exercise' }];
+WARM.krun = [{ x: 'walk', rx: '5 min brisk' }, { t: 'Leg swings, A-skips, high knees', rx: '2 × 10–20 m each' }, { x: 'spanish', rx: '1–2 × 45 s, if your knee is achy' }];
+WARM.trav = [{ t: 'Jumping jacks or a brisk walk', rx: '3–5 min' }, { t: 'Arm circles, band pull-aparts, leg swings', rx: '10–15 each' }, { t: 'Warm-up sets', rx: '1–2 easy sets of your first exercise' }];
+const ISO = (s, n) => ({ x: 'spanish', s: s || 5, r: '45 s', rest: 120, log: 't', n: n || 'About 70% effort, 2 min between holds. Pain 3/10 or less; it often eases as you hold. No band? Wall sit or a leg-extension hold.' });
+const RUN = (x, rx, n, o) => Object.assign({ x, s: 1, r: '', log: 'run', p: Object.fromEntries(rx.map((v, i) => [i + 1, { rx: v }])), n }, o);
+const HSR = (x, n) => ({ x, s: 4, r: '15', rest: 120, rpe: '7–8', main: true, n: '3 s up, 3 s down. Pain 3/10 or less, and no worse the next morning. ' + (n || ''),
+  p: { 1: { rx: '4 × 15' }, 2: { rx: '4 × 12' }, 3: { rx: '4 × 12' }, 4: { rx: '4 × 10' }, 5: { rx: '4 × 10' }, 6: { rx: '4 × 8' } } });
+const KPAIN_N = 'Pain 3/10 or less during, and back to normal by the next morning.';
+
+day('krest', { t: 'Rest and recover', f: 'Recovery day', warm: null, cool: false, rest: true,
+  intro: 'No training. Sleep 7–9 hours and get your steps in. If your knee is achy, 3–5 isometric holds usually settle it.', items: [{ x: 'walk', s: 1, r: '20–40 min easy', log: 'min' }] });
+day('k1_gymA', { t: 'Tendon calm-down: hips and calves', f: 'About 45 min, gym or home', warm: 'knee', cool: 'gen',
+  intro: 'Settle the tendon with isometric holds while you strengthen everything around the knee. No running or jumping yet.',
+  items: [ISO(), { x: 'bridge', s: 3, r: '12–15, 2 s hold', rest: 60, log: 'r' }, { x: 'sideabd', s: 3, r: '15 each side', rest: 45, log: 'r' }, { x: 'curl_seated', s: 3, r: '12', rest: 60, rpe: '7' },
+    { x: 'calf_stand', s: 3, r: '15, 2 s pause at the bottom', rest: 60 }, { x: 'deadbug', s: 2, r: '8 each side', rest: 45 }, { x: 'bike', s: 1, r: '15 min easy', log: 'min' }] });
+day('k1_gymB', { t: 'Isometrics and the back of the legs', f: 'About 45 min, gym or home', warm: 'knee', cool: 'gen',
+  items: [ISO(), { x: 'slbridge', s: 3, r: '10–12 each leg', rest: 60 }, { x: 'dbrdl', s: 3, r: '10', rest: 90, rpe: '7', n: 'Soft knees: this is a hip hinge, not a squat, so it barely loads the tendon.' },
+    { x: 'calf_seated', s: 3, r: '15', rest: 60 }, { x: 'sideplank', s: 2, r: '30 s each side', rest: 45, log: 't' }, { x: 'pallof', s: 2, r: '10 each side', rest: 45 }, { x: 'bike', s: 1, r: '15 min easy', log: 'min' }] });
+day('k1_bike', { t: 'Isometrics and easy cardio', f: 'About 45 min', warm: null, cool: false,
+  items: [ISO(), { x: 'bike', s: 1, r: '30–40 min easy (or swim)', log: 'min', n: 'Seat high enough that the knee is only slightly bent at the bottom. A higher seat loads the tendon less.' }] });
+day('k1_walk', { t: 'Isometrics and a long walk', f: 'About 60 min', warm: null, cool: false, items: [ISO(3), { x: 'walk', s: 1, r: '40–60 min, flat route', log: 'min' }] });
+day('k1_gate', { t: 'Rest and gate check', f: 'About 20 min', warm: null, cool: false, rest: true, kgate: 'k1',
+  intro: 'Check the Settle gate below. All ticked: Strength starts tomorrow. Not yet: repeat the last week and check again.', items: [ISO(3)] });
+
+day('k2_hsrA', { t: 'Heavy slow legs A', f: 'About 60 min', warm: 'knee', cool: 'gen',
+  intro: 'Heavy slow resistance rebuilds tendon strength. Every rep takes 6 s: 3 s up, 3 s down. The weight goes up as the reps come down each week.',
+  items: [ISO(3), HSR('legpress', 'Feet mid-platform. Depth to about 90° of knee bend if the pain rule allows.'), HSR('hack', 'Or a Smith-machine or goblet squat. Same tempo.'),
+    { x: 'curl_seated', s: 3, r: '10–12', rest: 60, rpe: '8' }, { x: 'calf_stand', s: 3, r: '10–12, 2 s pause at the bottom', rest: 60, rpe: '8' }, { x: 'abduct', s: 3, r: '15', rest: 45 }, { x: 'copen', s: 2, r: '20 s each side', rest: 45, log: 't' }] });
+day('k2_hsrB', { t: 'Heavy slow legs B', f: 'About 60 min', warm: 'knee', cool: 'gen',
+  items: [ISO(3), HSR('bss', 'Each leg. Back foot on a bench, dumbbells by your sides.'), HSR('legext', 'Start with the bend limited to about 60°, then use more range as it settles.'),
+    { x: 'slrdl', s: 3, r: '10 each leg', rest: 60, rpe: '7–8' }, { x: 'calf_sl', s: 3, r: '12–15 each leg', rest: 60 }, { x: 'hipthrust', s: 3, r: '10', rest: 90, rpe: '8' }, { x: 'sideplank', s: 2, r: '30–45 s each side', rest: 45, log: 't' }] });
+day('k2_bike', { t: 'Isometrics and easy cardio', f: 'About 45 min', warm: null, cool: false, items: [ISO(), { x: 'bike', s: 1, r: '30–45 min easy (or swim)', log: 'min' }] });
+day('k2_long', { t: 'Long easy cardio', f: '45–60 min', warm: null, cool: false, items: [ISO(3), { x: 'bike', s: 1, r: '45–60 min easy, or a brisk walk', log: 'min' }] });
+day('k2_gate', { t: 'Rest and gate check', f: 'About 20 min', warm: null, cool: false, rest: true, kgate: 'k2',
+  intro: 'Check the Strength gate below. All ticked: Spring starts tomorrow, with your first walk-runs. Not yet: repeat the last week of heavy slow legs.', items: [ISO(3)] });
+
+const WALKRUN = ['10 × (1 min easy jog, 1 min walk)', '8 × (2 min jog, 1 min walk)', '6 × (3 min jog, 1 min walk)', '4 × (5 min jog, 1 min walk)'];
+day('k3_run', { t: 'Walk-run', f: '25–30 min, flat route', warm: 'krun', cool: 'gen',
+  intro: 'Run only if this morning’s knee is back to its usual level. If the last walk-run went amber, repeat that step instead of moving on.',
+  items: [RUN('walkrun', WALKRUN, KPAIN_N + ' Flat ground, short quick steps.')] });
+day('k3_plyo', { t: 'Spring: hops and tendon load', f: 'About 45 min', warm: 'knee', cool: 'gen',
+  intro: 'Tendons store and release energy when you run. This session retrains that spring, a little more each week.',
+  items: [ISO(3), { x: 'pogo', s: 3, r: '20', rest: 60, p: { 1: { rx: '3 × 20 two-footed, ankle-height' }, 2: { rx: '4 × 20 two-footed' }, 3: { rx: '3 × 20 forward and back' }, 4: { rx: '3 × 10 each leg' } } },
+    { x: 'askip', s: 3, r: '20 m', rest: 60, p: { 1: { rx: '3 × 15 m easy skipping' }, 2: { rx: '3 × 20 m skipping' }, 3: { rx: '3 × 20 m A-skips' }, 4: { rx: '3 × 30 m A-skips into a stride' } } },
+    { x: 'hop_sl', s: 3, r: '5', rest: 60, p: { 1: { rx: '3 × 5 two-legged hop and stick' }, 2: { rx: '3 × 6 two-legged hop forward and stick' }, 3: { rx: '3 × 6 each leg, hop in place and stick' }, 4: { rx: '3 × 6 each leg, hop forward and stick' } } },
+    { x: 'decline', s: 3, r: '10 each leg, 3 s down', rest: 60 }, { x: 'calf_sl', s: 3, r: '15 each leg', rest: 60 }, { x: 'sideplank', s: 2, r: '45 s each side', rest: 45, log: 't' }] });
+day('k3_strA', { t: 'Strength A', f: 'About 55 min', warm: 'knee', cool: 'gen',
+  items: [{ x: 'legpress', s: 4, r: '6–8', rest: 150, rpe: '8', main: true, n: '2 s down, controlled up. ' + KPAIN_N }, { x: 'bss', s: 3, r: '8 each leg', rest: 90, rpe: '8' },
+    { x: 'slrdl', s: 3, r: '8 each leg', rest: 60, rpe: '8' }, { x: 'calf_sl', s: 3, r: '10–12 each leg, holding a dumbbell', rest: 60 }, { x: 'copen', s: 2, r: '20–30 s each side', rest: 45, log: 't' }, { x: 'plank', s: 2, r: '45 s', rest: 45, log: 't' }] });
+day('k3_strB', { t: 'Strength B', f: 'About 50 min', warm: 'knee', cool: 'gen',
+  items: [{ x: 'hack', s: 4, r: '6–8', rest: 150, rpe: '8', main: true, n: '2 s down. ' + KPAIN_N }, { x: 'stepdown', s: 3, r: '10 each leg, 3 s down', rest: 60 }, { x: 'nordic', s: 3, r: '4–6', rest: 90 },
+    { x: 'calf_seated', s: 3, r: '12–15', rest: 60 }, { x: 'sideabd', s: 2, r: '15 each side', rest: 45 }, { x: 'pallof', s: 2, r: '10 each side', rest: 45 }] });
+day('k3_gate', { t: 'Rest and gate check', f: 'About 20 min', warm: null, cool: false, rest: true, kgate: 'k3',
+  intro: 'Check the Spring gate below. All ticked: Run base starts tomorrow with continuous easy runs. Not yet: repeat the last week.', items: [ISO(3)] });
+
+// Running phases: two strength sessions a week throughout.
+day('k_strA', { t: 'Runner’s strength A', f: 'About 50 min', warm: 'knee', cool: 'gen',
+  intro: 'Strength keeps the tendon and your legs ahead of the running. Do it on easy days, never the day before a long run.',
+  items: [{ x: 'bss', s: 3, r: '6–8 each leg', rest: 120, rpe: '8', main: true }, { x: 'legpress', s: 3, r: '6–8', rest: 120, rpe: '8' }, { x: 'slrdl', s: 3, r: '8 each leg', rest: 60, rpe: '8' },
+    { x: 'calf_sl', s: 3, r: '8–12 each leg, heavy', rest: 60, rpe: '8' }, { x: 'hipthrust', s: 3, r: '8', rest: 90, rpe: '8' }, { x: 'copen', s: 2, r: '30 s each side', rest: 45, log: 't' }] });
+day('k_strB', { t: 'Runner’s strength B', f: 'About 45 min', warm: 'knee', cool: 'gen',
+  items: [ISO(3, 'Keep these going while the tendon is still getting used to running. Skip them once your knee has been quiet for a month.'), { x: 'decline', s: 3, r: '8–10 each leg, 3 s down, holding a dumbbell', rest: 60 },
+    { x: 'nordic', s: 3, r: '4–6', rest: 90 }, { x: 'legext', s: 3, r: '10–12, 3 s down', rest: 60, rpe: '8' }, { x: 'pogo', s: 2, r: '20', rest: 60 }, { x: 'sideplank', s: 2, r: '45 s each side', rest: 45, log: 't' }] });
+day('kxt', { t: 'Cross-train', f: '30–45 min', warm: null, cool: false, items: [{ x: 'bike', s: 1, r: '30–45 min easy, or swim', log: 'min' }] });
+
+const B_EASY = [20, 25, 30, 25, 30, 35, 40, 30], B_LONG = [30, 35, 40, 35, 45, 50, 60, 50];
+day('k4_run', { t: 'Easy run', f: '20–40 min', warm: 'krun', cool: 'gen',
+  items: [RUN('run', B_EASY.map((m, i) => `${m} min easy${i >= 4 ? ', then 4 × 20 s strides' : ''}`), KPAIN_N)] });
+day('k4_long', { t: 'Long easy run', f: '30–60 min', warm: 'krun', cool: 'gen', items: [RUN('longrun', B_LONG.map(m => `${m} min, easy and conversational`), KPAIN_N)] });
+
+const D_EASY = [35, 40, 40, 35, 45, 45, 50, 40, 50, 30], D_LONG = [10, 11, 12, 10, 13, 14, 16, 13, 18];
+const D_Q = ['6 × 1 min uphill, hard effort, walk down', '2 × 8 min tempo, 2 min jog between', '8 × 1 min uphill, hard effort, walk down', '35 min easy, then 6 × 20 s strides',
+  '3 × 8 min tempo, 2 min jog between', '5 × 3 min at 10K effort, 2 min jog between', '2 × 12 min tempo, 3 min jog between', '35 min easy, then 6 × 20 s strides', '20 min tempo', '25 min easy, then 4 × 20 s strides'];
+day('k5_easy', { t: 'Easy run', f: '35–50 min', warm: 'krun', cool: 'gen', items: [RUN('run', D_EASY.map(m => `${m} min easy`), KPAIN_N)] });
+day('k5_q', { t: 'Quality run', f: '45–60 min', warm: 'krun', cool: 'gen', intro: '15 min easy first and 10 min easy to finish. Amber knee: run it all easy.',
+  items: [RUN('tempo', D_Q, 'Tempo: comfortably hard, a few words at a time. Hills: short, steep enough to work, never a sprint.')] });
+day('k5_long', { t: 'Long run', f: '10–21 km', warm: 'krun', cool: 'gen',
+  items: [RUN('longrun', D_LONG.map(k => `${k} km easy`).concat(['21.1 km: your first half marathon. Run it easy, or race it if you feel great.']), 'Bring water on runs over 75 min, and practise taking carbohydrate on the longer ones.')] });
+
+const M_LONG = [16, 18, 20, 16, 22, 24, 26, 20, 27, 29, 30, 22, 32, 26, 32, 24, 18], M_MID = [10, 11, 12, 10, 13, 14, 15, 12, 14, 15, 16, 12, 16, 13, 16, 13, 10, 8];
+const M_EASY = [40, 40, 45, 35, 45, 50, 50, 40, 50, 50, 55, 40, 55, 45, 55, 45, 40, 30];
+const M_Q = ['6 × 800 m at 10K pace, 90 s jog', '20 min tempo', '5 × 1 km at 10K pace, 2 min jog', '40 min easy, then 6 × 20 s strides', '3 × 2 km at half-marathon pace, 3 min jog',
+  '8 × 1 min uphill, hard effort, jog down', '25 min tempo', '40 min easy, then 6 × 20 s strides', '6 × 1 km at 10K pace, 2 min jog', '2 × 4 km at half-marathon pace, 3 min jog', '30 min tempo',
+  '40 min easy, then 6 × 20 s strides', '3 × 3 km at half-marathon pace, 3 min jog', '8 × 800 m at 10K pace, 90 s jog', '12 km with the middle 8 km at marathon pace', '6 × 1 km at half-marathon pace, 2 min jog',
+  '5 × 1 km at marathon pace, 2 min jog', '20 min easy with 4 × 1 min at marathon pace'];
+const MP_LONG = M_LONG.map((k, i) => `${k} km easy` + ([8, 9, 10, 12, 14].includes(i) ? `, with the last ${i >= 12 ? 10 : 6} km at marathon pace` : ''));
+day('k6_q', { t: 'Quality run', f: '60–75 min', warm: 'krun', cool: 'gen', intro: '15 min easy first and 10 min easy to finish. Amber knee: run it all easy.', items: [RUN('tempo', M_Q, 'Marathon pace is the pace you plan to race. Half-marathon pace is a little quicker, 10K pace quicker again.')] });
+day('k6_easyS', { t: 'Easy run and strength', f: '75–90 min', warm: 'krun', cool: 'gen',
+  items: [RUN('run', M_EASY.map(m => `${m} min easy`), KPAIN_N), { x: 'bss', s: 3, r: '6–8 each leg', rest: 90, rpe: '8' }, { x: 'slrdl', s: 2, r: '8 each leg', rest: 60, rpe: '8' },
+    { x: 'calf_sl', s: 3, r: '10–12 each leg, heavy', rest: 60, rpe: '8' }, { x: 'copen', s: 2, r: '30 s each side', rest: 45, log: 't' }] });
+day('k6_mid', { t: 'Medium-long run', f: '8–16 km', warm: 'krun', cool: 'gen', items: [RUN('run', M_MID.map((k, i) => `${k} km easy` + (i >= 8 && i % 4 !== 3 && i < 16 ? ', last 3 km at marathon pace' : '')), KPAIN_N)] });
+day('k6_fri', { t: 'Tendon care and mobility', f: 'About 25 min, or rest', warm: null, cool: 'gen',
+  items: [ISO(3), { x: 'decline', s: 2, r: '10 each leg, 3 s down', rest: 60 }, { x: 'pogo', s: 2, r: '20', rest: 60 }, { x: 'sideplank', s: 2, r: '45 s each side', rest: 45, log: 't' }] });
+day('k6_easy', { t: 'Easy run', f: '30–55 min', warm: 'krun', cool: 'gen', items: [RUN('run', M_EASY.map((m, i) => `${Math.max(20, m - 10)} min easy` + (i === 17 ? ', then 3 × 20 s strides' : '')), 'Easy, the day before your long run.')] });
+day('k6_long', { t: 'Long run', f: '16–32 km', warm: 'krun', cool: 'gen', items: [RUN('longrun', MP_LONG, 'Fuel as on race day: 30–60 g of carbohydrate an hour from about 40 min.')] });
+day('k6_race', { t: 'Race day: marathon', f: '42.2 km', warm: 'krun', cool: false,
+  intro: 'Start the first 5 km 5–10 s per km slower than goal pace, settle in, and only push after 32 km. Take 30–60 g of carbohydrate an hour from about 40 min, drink to thirst, and enjoy it: you rebuilt that knee for this.',
+  items: [{ x: 'longrun', s: 1, r: '42.2 km', log: 'run', test: true }] });
+
+day('k7_easy', { t: 'Easy run', f: '30–50 min', warm: 'krun', cool: 'gen', items: [{ x: 'run', s: 1, r: '30–50 min easy, then 4 × 20 s strides', log: 'run', n: 'First 2 weeks after a marathon: 20–30 min easy only, no strides.' }] });
+day('k7_q', { t: 'Quality run', f: 'About 50 min', warm: 'krun', cool: 'gen', items: [{ x: 'tempo', s: 1, r: '15 min easy, 20 min tempo or 6 × 3 min at 10K effort, 10 min easy', log: 'run', n: 'Skip quality for the first 3 weeks after a marathon.' }] });
+day('k7_long', { t: 'Long run', f: '14–20 km', warm: 'krun', cool: 'gen', items: [{ x: 'longrun', s: 1, r: '14–20 km easy', log: 'run', n: 'Build back to this over 3–4 weeks after a marathon.' }] });
+
+PLATES.navy = { kg: '∞', c: '#1d3b6e', ink: '#fff' };
+PHASES.k1 = { id: 'k1', name: 'Settle', plate: 'chrome', weeks: 2, deload: [], gate: 'k1_gate',
+  goal: 'Calm the tendon with isometric holds and keep the rest of the leg strong, with cycling or swimming for fitness. No running or jumping.',
+  rules: ['Isometric holds every day: 5 × 45 s at about 70% effort, 2 min apart. They usually ease the pain for a few hours.', 'Pain during any exercise stays at 3/10 or less and is back to its usual level by the next morning.', 'Avoid deep squats, jumping, running and long kneeling for now.', 'Move on only when the Settle gate is ticked. Otherwise repeat the last week.'],
+  week: ['k1_gymA', 'k1_bike', 'k1_gymB', 'k1_bike', 'k1_gymA', 'k1_walk', 'krest'] };
+PHASES.k2 = { id: 'k2', name: 'Strength', plate: 'white', weeks: 6, deload: [], gate: 'k2_gate',
+  goal: 'Rebuild the tendon’s strength with heavy slow resistance: three sessions a week, 6 s per rep, getting heavier as the reps drop from 15 to 8.',
+  rules: ['Heavy slow legs three times a week, never on back-to-back days. Every rep 3 s up, 3 s down.', 'Week 1: 15 reps; weeks 2–3: 12; weeks 4–5: 10; week 6: 8. Pick a weight that leaves 2–3 reps in reserve.', 'Pain up to 3/10 during is fine if it is back to normal by the next morning. If it isn’t, repeat the previous week’s weight.', 'Keep the isometric holds before each session and on easy days.', 'Cardio on the bike or in the pool; still no running.'],
+  week: ['k2_hsrA', 'k2_bike', 'k2_hsrB', 'k2_bike', 'k2_hsrA', 'k2_long', 'krest'] };
+PHASES.k3 = { id: 'k3', name: 'Spring', plate: 'green', weeks: 4, deload: [], gate: 'k3_gate',
+  goal: 'Retrain the tendon’s spring with hops and skips, and start running again with walk-runs on alternate days.',
+  rules: ['Walk-run on alternate days only, on flat ground. Move up a step only after a green next morning.', 'Hops and skips: quality over quantity. Stop the set if pain passes 3/10.', 'Never do two spring or running days in a row.', 'Strength twice a week, now with heavier sets of 6–8.'],
+  week: ['k3_strA', 'k3_run', 'k3_plyo', 'k3_run', 'k3_strB', 'k3_run', 'krest'] };
+PHASES.k4 = { id: 'k4', name: 'Run base', plate: 'yellow', weeks: 8, deload: [4, 8],
+  goal: 'Continuous easy running, three runs a week, building to an hour-long long run, with strength twice a week.',
+  rules: ['Almost all running is easy: you can talk in full sentences.', 'Weeks 4 and 8 are lighter so the tendon catches up.', 'Run on flat routes at first; add gentle hills from week 5.', 'Short, quick steps: about 5–10% more steps a minute than feels natural lowers the load on the knee.', 'Amber morning: run easy and about a third shorter, or bike instead.'],
+  week: ['k4_run', 'k_strA', 'k4_run', 'kxt', 'k_strB', 'k4_long', 'krest'] };
+PHASES.k5 = { id: 'k5', name: 'Build', plate: 'blue', weeks: 10, deload: [4, 8],
+  goal: 'Four runs a week with one quality session, a long run up to the half-marathon distance, and strength twice a week.',
+  rules: ['One quality run a week: hills or tempo. Everything else easy.', 'Long run grows by about 1–2 km a week, with lighter weeks 4 and 8.', 'Week 10 ends with a half marathon, run easy or raced.', 'Never add distance and speed in the same week after an amber day.'],
+  week: ['k5_easy', 'k5_q', 'k_strA', 'k5_easy', 'k_strB', 'krest', 'k5_long'] };
+PHASES.k6 = { id: 'k6', name: 'Marathon', plate: 'red', weeks: 18, deload: [4, 8, 12], race: 'k6_race',
+  goal: 'Five runs a week: a quality run, a medium-long run and a long run up to 32 km, then a three-week taper into race day.',
+  rules: ['Weekly distance rises gradually to about 55–65 km at the peak (weeks 13–15).', 'Weeks 4, 8 and 12 are lighter. Weeks 16–18 are the taper: less running, same intensity.', 'Long runs from week 9 finish with some marathon pace.', 'Strength once a week plus a short tendon session, cut in half in the taper.', 'Practise race-day fuel on every long run over 90 minutes.'],
+  week: ['krest', 'k6_q', 'k6_easyS', 'k6_mid', 'k6_fri', 'k6_easy', 'k6_long'] };
+PHASES.k7 = { id: 'k7', name: 'Maintain', plate: 'navy', len: 'Ongoing',
+  goal: 'After race day: recover, then keep running four times a week with strength twice a week, ready for the next race.',
+  rules: ['First 2 weeks after the marathon: easy runs only, 20–30 min.', 'Keep both strength sessions all year: they protect the tendon.', 'Pick your next race at least 12 weeks out and rebuild the long run gradually.'],
+  week: ['krest', 'k7_q', 'k_strA', 'k7_easy', 'k_strB', 'k7_easy', 'k7_long'] };
+const KNEE_PH = [['k1', 2], ['k2', 6], ['k3', 4], ['k4', 8], ['k5', 10], ['k6', 18]];
+function kneeDay(date, startDate) {
+  const start = validYmd(startDate) ? startDate : localToday(), d = diffDays(date, start);
+  if (d < 0) return { before: true, start, days: -d };
+  let w = Math.floor(d / 7), base = 0;
+  const wd = d % 7;
+  for (const [id, n] of KNEE_PH) {
+    if (w < n) {
+      const P = PHASES[id], wk = w + 1;
+      let dayId = P.week[wd];
+      if (wk === n && wd === 6) dayId = P.gate || P.race || dayId;
+      return { phase: id, week: wk, of: n, wd, dayId, deload: P.deload.includes(wk), start, weekStart: addDays(start, (base + w) * 7) };
+    }
+    w -= n; base += n;
+  }
+  return { phase: 'k7', week: w + 1, of: null, wd, dayId: PHASES.k7.week[wd], deload: false, start, weekStart: addDays(start, (base + w) * 7) };
+}
+function kneeRanges(startDate) {
+  const s = validYmd(startDate) ? startDate : localToday(), out = [];
+  let w = 0;
+  for (const [id, n] of KNEE_PH) { out.push({ phase: id, from: addDays(s, w * 7), to: addDays(s, (w + n) * 7 - 1) }); w += n; }
+  return out;
+}
+MODES.knee = { phases: ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7'], blocks: null, cycles: () => [], bench: () => BENCH_K, ranges: s => kneeRanges(s), legend: ['k1', 'k2', 'k3', 'k4', 'k5', 'k6'] };
+const KGATE = {
+  k1: ['Five 45-second holds feel easy, with pain 3/10 or less.', 'Stairs, getting up from a chair and walking cause 3/10 pain or less.', 'Morning pain and stiffness are no worse than a week ago.', 'No swelling, locking or giving way.'],
+  k2: ['Heavy slow legs at 4 × 8 with pain 3/10 or less, and no worse the next morning.', 'Single-leg decline squat or step-down: 10 slow reps each leg with pain 3/10 or less.', '25 single-leg calf raises on each leg.', 'Single-leg squat to a chair: 10 controlled reps each leg, knee tracking over the toes.', 'A brisk 30-minute walk leaves no pain the next morning.'],
+  k3: ['10 single-leg hops in place on each leg with pain 3/10 or less.', 'Walk-run: 4 × 5 min of jogging with pain 3/10 or less during and after.', 'Every hop and run day this week, the next morning was back to your usual level.', '20 minutes of continuous easy jogging felt comfortable.'],
+};
+const KGATE_NAME = { k1: 'Settle gate: ready for heavy slow strength', k2: 'Strength gate: ready to hop and walk-run', k3: 'Spring gate: ready to run continuously' };
+const KNEE_ISO = [{ x: 'spanish', rx: '5 × 45 s at about 70% effort, 2 min apart' }, { t: 'No band?', rx: 'Wall sit at about 60° of knee bend, or a leg-extension machine hold' }, { t: 'When', rx: 'Daily in Settle and Strength; before runs and on achy days after that' }];
+const KNEE_LIGHTS = [
+  { k: 'green', t: 'Green: train as written', when: 'Knee pain 0–3/10 during and after, and back to your usual level by the next morning.', do: 'Follow the session. Next week’s step up is fine.' },
+  { k: 'amber', t: 'Amber: train, but hold', when: 'Pain 4–5/10, or the next morning is sorer or stiffer but settles within 24 hours, or an achy knee on stairs.', do: 'Do the isometric holds. Keep strength loads where they were, skip hops, hills, strides and fast running, and run easy and about a third shorter on a flat route, or bike instead. Don’t move up a step this week.' },
+  { k: 'red', t: 'Red: back off today', when: 'Pain 6/10 or more, a clearly worse morning, swelling, or a knee that feels hot or gives way.', do: 'No running, jumping or heavy leg work. Isometric holds at 3/10 pain or less, and easy bike, swimming or upper-body work. Red two days in a row, or any swelling: see a physio.' },
+];
+const KNEE_REDFLAGS = 'Get urgent care for a knee that locks, gives way, or swelled up quickly after a twist or a pop; a hot, red, swollen knee or a fever; a leg you can’t put weight on; or a swollen, tender calf. See a doctor or physio if the pain is somewhere other than just below or just above the kneecap, wakes you at night, or isn’t clearly better after 6–8 weeks of this plan.';
+const KNEE_RULES = ['Pain monitoring: up to 3/10 during exercise is fine (4–5/10 at most on a hard day), as long as it is back to your usual level by the next morning.', 'Test your knee each morning with 5 single-leg decline squats or slow step-downs on the sore leg, and log the pain on the Today tab.', 'Run on alternate days at first, then never on more than two days in a row until the Marathon phase.', 'Raise weekly running by about 10% at most, and only after a green week.', 'Short, quick steps: about 5–10% more steps a minute than feels natural.', 'Replace running shoes after about 600–800 km, and use the same shoes for long runs and race day.'];
+const BENCH_K = [
+  { id: 'calf', n: 'Single-leg calf raises, weaker leg', unit: 'reps', tgt: () => '25+' },
+  { id: 'decl', n: 'Decline squat pain, 10 reps on the sore leg', unit: '/10', tgt: () => '2 or less' },
+  { id: 'hop', n: 'Single-leg hop distance, sore leg as % of the other', unit: '%', tgt: () => '90%+' },
+  { id: 'k5', n: '5 km run', unit: 'min', tgt: () => 'Easy, with no pain next morning' },
+  { id: 'half', n: 'Half marathon', unit: 'min', tgt: () => 'End of Build' },
+  { id: 'longest', n: 'Longest run', unit: 'km', tgt: () => '32 km before race day' },
+];
+const GUIDE_K = [
+  { h: 'Is this the right plan?', p: '“Knee tendonitis” usually means patellar tendinopathy, often called jumper’s knee: pain just below the kneecap that is worst when you start exercising, go down stairs, squat or jump, and often eases once warm. Pain just above the kneecap (quadriceps tendon) follows the same plan. Tendon pain is mostly an overload problem rather than inflammation, so rest alone rarely fixes it, but gradually heavier loading does. Pain elsewhere around the knee, or after a twist or fall, needs a physio’s check first.' },
+  { h: 'How the plan is built', li: ['Settle (2 weeks): daily isometric holds to ease the pain, plus hip, hamstring and calf strength. No running.', 'Strength (6 weeks): heavy slow resistance three times a week, the best-studied treatment for patellar tendon pain.', 'Spring (4 weeks): hops and skips retrain the tendon’s spring, and walk-runs bring running back.', 'Run base (8 weeks): continuous easy running up to an hour.', 'Build (10 weeks): four runs a week, ending with a half marathon.', 'Marathon (18 weeks): long runs up to 32 km and a three-week taper into race day.', 'Gates at the end of Settle, Strength and Spring decide when to move on. Not ready? Repeat the last week, as often as needed.'] },
+  { h: 'How much pain is OK', li: KNEE_RULES.slice(0, 2).concat(['The traffic light on the Today tab turns these rules into what to do each day.']) },
+  { h: 'Running well', li: KNEE_RULES.slice(2).concat(['Easy pace means you can talk in full sentences. About 80% of your running should feel like that.']) },
+  { h: 'Eat and recover for it', li: ['Protein about 1.4–1.8 g per kg of body weight daily, with 20–30 g within an hour of training.', 'Carbohydrate is your fuel: more on long-run and quality days.', 'Practise race-day fuel on long runs: 30–60 g of carbohydrate an hour from about 40 minutes.', 'Sleep 7–9 hours. Tendons adapt slowly, over weeks and months, so consistency beats big days.'] },
+];
+const FAQ_K = [
+  { q: 'Why not just rest until it stops hurting?', a: 'Rest calms the pain but also weakens the tendon, so it often flares again on the first run back. Loading it progressively, while keeping pain in the 0–3/10 range, is what makes it stronger.' },
+  { q: 'Why do the holds help?', a: 'Isometric holds of 30–45 s often ease tendon pain for a few hours, which lets you train. Use them before sessions and whenever the knee is achy.' },
+  { q: 'I used to run marathons. Can I skip ahead?', a: 'Your heart and lungs will come back fast, but tendons take weeks to months to adapt. Pass each gate before moving on, and keep the strength work right up to race day: it is what keeps the knee quiet as the distance grows.' },
+  { q: 'Should I use ice, a strap or anti-inflammatories?', a: 'A patellar strap or tape can ease pain while you run, and ice can help with comfort afterwards. Anti-inflammatory tablets may dull pain but don’t heal the tendon. Avoid steroid injections into the tendon unless a specialist recommends one.' },
+  { q: 'The plan says run but my knee is amber.', a: 'Do the holds, then run easy and about a third shorter on flat ground, or bike instead. Don’t make up the missed distance later in the week.' },
+  { q: 'Can I move the long run to another day?', a: 'Yes. Pick it from the week’s cards on the Today tab. Keep at least one easy day or rest day between the long run and the quality run.' },
+];
+
+/* ===== Travel workouts: no gym, but a pull-up bar, dip bar and resistance bands ===== */
+day('tr_up', { t: 'Travel upper: bar, dips and bands', f: 'About 45 min', warm: 'trav', cool: false,
+  intro: 'Keep every working set within 1–2 reps of failure. Effort, not equipment, is what holds on to muscle.',
+  items: [{ x: 'pullup', s: 4, r: '1–2 short of failure', rest: 0, g: 'A', log: 'r', n: 'More than 12 easy reps? Slow every lowering to 3 s, or add a 2 s pause at the top.' },
+    { x: 'dips', s: 4, r: '1–2 short of failure', rest: 90, g: 'A', log: 'r', n: 'Lean forward for chest. Too easy? 3 s down and a 1 s pause at the bottom.' },
+    { x: 'pikepush', s: 3, r: '6–12, 3 s down', rest: 90, log: 'r' }, { x: 'bandrow', s: 3, r: '12–20, 1 s squeeze', rest: 60, log: 'r' },
+    { x: 'bandlat', s: 3, r: '15–25', rest: 0, g: 'B', log: 'r' }, { x: 'bandface', s: 3, r: '15–20', rest: 45, g: 'B', log: 'r' },
+    { x: 'bandcurl', s: 2, r: '15–20, 2 s squeeze', rest: 0, g: 'C', log: 'r' }, { x: 'bandpush', s: 2, r: '15–20', rest: 45, g: 'C', log: 'r' }] });
+day('tr_low', { t: 'Travel legs and core', f: 'About 40 min', warm: 'trav', cool: false,
+  intro: 'One leg at a time makes bodyweight heavy enough. Slow lowering and 1–2 reps short of failure on every set.',
+  items: [{ x: 'bss', s: 4, r: '8–15 each leg, 3 s down', rest: 90, log: 'r', n: 'Back foot on a chair or bed. Hold a loaded backpack, or do 1½ reps (down, halfway up, down, up) to make it harder.' },
+    { x: 'slrdl', s: 3, r: '10–12 each leg', rest: 60, log: 'r', n: 'Backpack in the opposite hand.' },
+    { x: 'nordic', s: 3, r: '3–6, slow lowering', rest: 90, log: 'r', n: 'Heels hooked under a heavy bed or sofa, knees on a pillow. Nothing to hook under? Single-leg glute bridges, 3 × 12–15 each.' },
+    { x: 'calf_sl', s: 3, r: '12–20 each leg, 2 s pause at the bottom', rest: 45, log: 'r' }, { x: 'hangleg', s: 3, r: '8–12', rest: 60, log: 'r' }, { x: 'pallof', s: 2, r: '10 each side with a band', rest: 45 }] });
+day('tr_cond', { t: 'Travel conditioning: Cindy', f: 'About 30 min', warm: 'trav', cool: false,
+  intro: 'Cindy keeps your fitness and rhythm, but its reps are too light to hold on to muscle by itself. That is why it is one day in four, not every day.',
+  items: [{ x: 'cindy', s: 1, r: '20 min: rounds of 5 pull-ups, 10 push-ups, 15 air squats', log: 'r', n: 'Log your rounds and try to beat them next time. Steady rounds of about 60–75 s; break the pull-ups up early.' },
+    { x: 'hangknee', s: 3, r: '10–15', rest: 45, log: 'r' }, { x: 'sideplank', s: 2, r: '30–45 s each side', rest: 30, log: 't' }] });
+day('tr_rest', { t: 'Travel rest day', f: 'Walk and stretch', warm: null, cool: false, rest: true,
+  intro: 'A real rest day. Walk to explore, sleep well, and keep protein high: about 1.6–2.2 g per kg of body weight.', items: [{ x: 'walk', s: 1, r: '30–60 min on foot', log: 'min' }] });
+day('trk_str', { t: 'Travel knee strength', f: 'About 40 min', warm: 'trav', cool: false,
+  items: [ISO(5, 'Band around a bed leg or a post, or a wall sit. Pain 3/10 or less.'), { x: 'bss', s: 3, r: '8–12 each leg, 3 s down', rest: 90, log: 'r', n: 'Back foot on a chair. Backpack for load once the plan has you past Settle.' },
+    { x: 'stepdown', s: 3, r: '10 each leg, 3 s down', rest: 60 }, { x: 'calf_sl', s: 3, r: '15–20 each leg', rest: 45, log: 'r' }, { x: 'slbridge', s: 3, r: '12 each leg', rest: 45 }, { x: 'sideplank', s: 2, r: '30–45 s each side', rest: 30, log: 't' }] });
+day('trk_run', { t: 'Travel run or walk', f: '30–60 min', warm: 'krun', cool: false,
+  items: [ISO(3), { x: 'run', s: 1, r: 'From Run base on: your plan’s easy-run length, flat and easy. Before that: 30–45 min brisk walk, or your current walk-run step.', log: 'run' }] });
+const TRAVEL = { gym: ['tr_up', 'tr_low', 'tr_cond', 'tr_rest'], knee: ['trk_str', 'trk_run', 'trk_str', 'trk_run', 'tr_rest'] };
+const TRAVEL_TIPS = ['Train at your usual gym time: keeping the rhythm makes the first session back feel normal.', 'Upper, legs, Cindy, rest, then repeat: each muscle twice a week, which keeps your strength and size through a 10-day trip.', 'Take every set to 1–2 reps short of failure. Fewer sets are fine; easy sets are not.', 'Keep protein at 1.6–2.2 g per kg and sleep 7+ hours. You won’t lose muscle in 10 days if you do.', 'First week back: same exercises, about 10% lighter, then back to normal.'];
+
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2907,11 +3205,11 @@ const FAQ_NECK = [
 
   /* ---------- state ---------- */
   const LS = 'rebuild-build.v2', LS_OLD = 'rebuild-build.v1';
-  const defP = (mode = 'back') => ({ bw: null, calm: true, calmStart: null, calmGate: {}, startDate: mode === 'back' ? PLAN_START : todayStr(), auto: true, sound: true, anim: true, theme: 'auto', ladder: { bext: 0, sext: 0 }, flex: true, gate: {}, barGate: {}, bench: {}, u: 0 });
+  const defP = (mode = 'back') => ({ bw: null, calm: true, calmStart: null, calmGate: {}, startDate: mode === 'back' ? PLAN_START : todayStr(), auto: true, sound: true, anim: true, theme: 'auto', ladder: { bext: 0, sext: 0 }, flex: true, gate: {}, kgate: {}, barGate: {}, bench: {}, u: 0 });
   const emptyMode = mode => ({ profile: defP(mode), days: {} });
-  const S = { profile: defP('back'), days: {}, modes: { back: emptyMode('back'), strength: emptyMode('strength'), neck: emptyMode('neck') }, mode: 'back', tab: 'today', date: todayStr(), planSel: null, libCat: 'all', libQ: '', status: 'local', resetArm: false };
+  const S = { profile: defP('back'), days: {}, modes: { back: emptyMode('back'), strength: emptyMode('strength'), neck: emptyMode('neck'), knee: emptyMode('knee') }, mode: 'back', tab: 'today', date: todayStr(), planSel: null, libCat: 'all', libQ: '', status: 'local', resetArm: false };
   function activateMode(mode) {
-    S.mode = mode === 'strength' || mode === 'neck' ? mode : 'back';
+    S.mode = mode === 'strength' || mode === 'neck' || mode === 'knee' ? mode : 'back';
     if (!S.modes[S.mode]) S.modes[S.mode] = emptyMode(S.mode);
     S.profile = S.modes[S.mode].profile;
     S.days = S.modes[S.mode].days;
@@ -2937,7 +3235,7 @@ const FAQ_NECK = [
     try {
       const raw = localStorage.getItem(LS), o = raw ? JSON.parse(raw) : null;
       if (o && o.modes) {
-        S.modes = { back: normalizeMode('back', o.modes.back), strength: normalizeMode('strength', o.modes.strength), neck: normalizeMode('neck', o.modes.neck) };
+        S.modes = { back: normalizeMode('back', o.modes.back), strength: normalizeMode('strength', o.modes.strength), neck: normalizeMode('neck', o.modes.neck), knee: normalizeMode('knee', o.modes.knee) };
         activateMode(o.activeMode || o.mode || 'back');
         return;
       }
@@ -3063,7 +3361,7 @@ const FAQ_NECK = [
   /* ---------- device sync by sync code (/api/sync, no login) ---------- */
   // The code lives only in its own localStorage key and is sent only as the x-sync-code header to this
   // site's /api/sync. Merge rule as in Cloud: newer `u` wins per day record and per profile, all three modes.
-  const SYNC_LS = 'rebuild-build.sync', SYNC_A = 'ABCDEFGHJKMNPQRSTVWXYZ23456789', SYNC_MODES = ['back', 'strength', 'neck'];
+  const SYNC_LS = 'rebuild-build.sync', SYNC_A = 'ABCDEFGHJKMNPQRSTVWXYZ23456789', SYNC_MODES = ['back', 'strength', 'neck', 'knee'];
   const Sync = {
     st: null, dirty: new Set(), dirtyProf: new Set(), pendReset: {}, remote: {}, t: null, iv: null, busy: false, tries: 0, fails: 0, until: 0, reconciled: false, draft: '', msg: '', pend: null, pendFrom: null, pick: false,
     norm: s => String(s || '').toUpperCase().replace(/[\s-]/g, ''),
@@ -3272,6 +3570,7 @@ const FAQ_NECK = [
   /* ---------- plan helpers ---------- */
   // Where a plan date falls, before skipped days and weekly picks are applied.
   const rawDay = date => {
+    if (S.mode === 'knee') return kneeDay(date, S.profile.startDate);
     if (S.mode !== 'back') return buildDay(date, S.profile.startDate);
     const pd = planDay(date, S.profile.startDate);
     if (pd.before && S.profile.calm !== false && validYmd(S.profile.calmStart)) return calmDay(date, S.profile.calmStart, S.profile.startDate) || pd;
@@ -3283,7 +3582,7 @@ const FAQ_NECK = [
   function toPlan(date, sk) { let n = 0; for (const s of sk) { if (s < date) n++; else break; } return n ? addDays(date, -n) : date; }
   function toCal(p, sk) { let d = p; for (const s of sk) { if (s <= d) d = addDays(d, 1); else break; } return d; }
   const calRanges = () => { const sk = skipList(); return MODES[S.mode].ranges(S.profile.startDate).map(r => Object.assign({}, r, { from: toCal(r.from, sk), to: toCal(r.to, sk) })); };
-  const FLEX = ['p1', 'A', 'B', 'C', 'g1', 'gA', 'gB', 'gC'];
+  const FLEX = ['p1', 'A', 'B', 'C', 'g1', 'gA', 'gB', 'gC', 'k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7'];
   // One plan week: its seven sessions (slots), the calendar date each plan day falls on, and which slot each date does.
   // A date's own pick wins; then days already trained keep their slot, then today and later days in order, then untrained past days.
   function weekPlan(pws, sk) {
@@ -3296,7 +3595,16 @@ const FAQ_NECK = [
   }
   const pday = date => {
     const sk = skipList();
-    if (isSkip(date)) return Object.assign({}, rawDay(toPlan(date, sk)), { dayId: 'skipped', skipped: true, flex: false });
+    if (isSkip(date)) {
+      const kind = S.days[date].skip, p0 = toPlan(date, sk);
+      // A repeated week: re-run the seven plan days before the hold started.
+      if (kind === 'hold') { const X = runOf(date, 'hold')[0]; return Object.assign({}, rawDay(addDays(toPlan(X, sk), diffDays(date, X) % 7 - 7)), { hold: true, holdFrom: X, flex: false }); }
+      if (kind === 'travel') {
+        const tr = runOf(date, 'travel'), rot = TRAVEL[S.mode === 'knee' ? 'knee' : 'gym'], tp = S.days[date].tp;
+        return Object.assign({}, rawDay(p0), { dayId: rot.includes(tp) ? tp : rot[tr.indexOf(date) % rot.length], skipped: true, travel: true, trip: tr, flex: false, week: null, deload: false, cycle: null, of: null });
+      }
+      return Object.assign({}, rawDay(p0), { dayId: 'skipped', skipped: true, flex: false });
+    }
     const pd = rawDay(toPlan(date, sk));
     if (pd.before || S.profile.flex === false || !FLEX.includes(pd.phase) || !pd.weekStart) return pd;
     const W = weekPlan(pd.weekStart, sk), i = W.dates.indexOf(date), k = W.asg[i], sl = W.slots[k];
@@ -3367,6 +3675,8 @@ const FAQ_NECK = [
     if (pd.phase === 'p1') return `Rebuild, week ${pd.week} of 6`;
     if (pd.phase === 'g0') return `Start, day ${pd.dayNo} of ${pd.of}`;
     if (pd.phase === 'g1') return `Foundation, week ${pd.week} of 6`;
+    if (pd.phase === 'k7') return `Maintain, week ${pd.week}`;
+    if (pd.phase && pd.phase[0] === 'k') return `${P.name}, week ${pd.week} of ${pd.of}`;
     return `${P.name}, week ${pd.week} of ${pd.of}, cycle ${pd.cycle}`;
   }
   const TH = {};
@@ -3388,6 +3698,7 @@ const FAQ_NECK = [
     const parts = sets.filter(s => s && (s[0] || s[1])).map(s => {
       if (log === 'wr') return `${s[0] || 'BW'}${s[0] ? ' kg' : ''} × ${s[1] || '?'}`;
       if (log === 'wd') return `${s[0] || '?'} kg, ${s[1] || '?'} m`;
+      if (log === 'run') return [s[0] ? s[0] + ' km' : '', s[1] ? s[1] + ' min' : ''].filter(Boolean).join(', ');
       return `${s[0]}${u[0] ? ' ' + u[0] : ''}`;
     });
     return parts.join(', ');
@@ -3397,8 +3708,9 @@ const FAQ_NECK = [
     if (!r) return null;
     const pb = r.pb, mc = r.mc, lg = r.lg, cz = r.cz;
     if (pb == null && !mc && !lg && !cz) return null;
-    if ((pb != null && pb >= 5) || mc === 'worse' || lg === 'worse' || cz === 'worse') return 'red';
-    if ((pb != null && pb >= 3) || mc === 'stiffer' || lg === 'some') return 'amber';
+    const kn = S.mode === 'knee' ? 1 : 0;
+    if ((pb != null && pb >= 5 + kn) || mc === 'worse' || lg === 'worse' || cz === 'worse') return 'red';
+    if ((pb != null && pb >= 3 + kn) || mc === 'stiffer' || lg === 'some') return 'amber';
     return 'green';
   }
   const trained = r => r && (r.done || Object.values(r.sets || {}).some(a => (a || []).some(s => s && (s[2] || s[0] || s[1]))));
@@ -3406,14 +3718,15 @@ const FAQ_NECK = [
   /* ---------- views ---------- */
   const main = () => $('#main');
   function painRow(attr, val, label, lo, hi) {
+    const kz = S.mode === 'knee' && attr === 'pb' || S.mode === 'knee' && attr === 'pa' ? 1 : 0;
     return `<div class="painrow" role="group" aria-label="${esc(label)}">` + range(11).map(n =>
-      `<button type="button" data-${attr}="${n}" data-z="${n <= 2 ? 'g' : n <= 4 ? 'a' : 'r'}" aria-pressed="${val === n}" aria-label="${n} out of 10">${n}</button>`).join('') +
+      `<button type="button" data-${attr}="${n}" data-z="${n <= 2 + kz ? 'g' : n <= 4 + kz ? 'a' : 'r'}" aria-pressed="${val === n}" aria-label="${n} out of 10">${n}</button>`).join('') +
       `</div><div class="painscale"><span>${lo || 'No pain'}</span><span>${hi || 'Worst imaginable'}</span></div>`;
   }
   const checkBtn = (attr, on, label) => `<button type="button" class="check" ${attr} aria-pressed="${!!on}" aria-label="${esc(label || 'Mark done')}">${I.check}</button>`;
 
   function vToday() {
-    const date = S.date, t = todayStr(), back = S.mode === 'back', neck = S.mode === 'neck';
+    const date = S.date, t = todayStr(), back = S.mode === 'back', neck = S.mode === 'neck', knee = S.mode === 'knee';
     const pd = pday(date);
     let h = `<div class="col"><div class="datebar">
       <button class="iconbtn" data-nav="-1" aria-label="Previous day">${I.prev}</button>
@@ -3425,38 +3738,47 @@ const FAQ_NECK = [
       return h + `<div class="card stack"><h2>Your plan starts ${esc(fmtLong(pd.start))}</h2><p class="muted">That’s ${pd.days} day${pd.days === 1 ? '' : 's'} away. ${back ? 'Until then, keep doing your physio routine and walking.' : 'You can change the start date in Settings.'}</p><button class="btn primary" data-go="${pd.start}">See day 1</button></div></div>`;
     }
     const P = PHASES[pd.phase], T = D[pd.dayId], r = rec(date) || {};
-    if (pd.skipped) {
+    if (pd.skipped && !pd.travel) {
       let nx = addDays(date, 1); while (isSkip(nx)) nx = addDays(nx, 1);
       const pn = pday(nx), late = laterTrained(date), tm1 = addDays(date, 1);
-      const trip = S.days[date].skip === 'travel', tr = trip ? tripOf(date) : null;
-      h += `<section class="hero">${plateHTML(P)}<div><div class="phase">${esc(phaseLine(pd))}</div><h1>${trip ? 'Travel day' : 'Skipped day'}</h1><div class="muted small">${trip ? `Trip: ${esc(fmtMed(tr[0]))} to ${esc(fmtMed(tr[tr.length - 1]))}, ${tr.length} day${tr.length > 1 ? 's' : ''}. Training resumes the day after.` : 'No training. The plan moved back one day.'}</div></div></section>`;
-      if (trip) h += `<p class="muted" style="margin:14px 0 0">No gym needed. If you can, walk 30+ minutes and stand up every hour on long journeys${S.mode === 'back' ? ', and do the Back Care routine wherever you have floor space' : S.mode === 'neck' ? ', and do the Neck Care routine: it needs no equipment' : ''}.</p>`;
+      h += `<section class="hero">${plateHTML(P)}<div><div class="phase">${esc(phaseLine(pd))}</div><h1>Skipped day</h1><div class="muted small">No training. The plan moved back one day.</div></div></section>`;
       h += `<div class="card sec stack"><p style="margin:0">${pn.before ? '' : `Next up on ${esc(fmtMed(nx))}: <b>${esc(D[pn.dayId].t)}</b>. `}Everything after this day runs one day later, including the end dates of each block.</p>` +
-        (late ? `<p class="tiny" style="margin:0">You have logged training after this day, so it can’t be un-skipped without moving those sessions.</p>` : `<div class="syncbtns"><button class="btn sm" data-act="unskip">Undo: I’ll train on this day</button>${trip && tr.length > 1 ? `<button class="btn sm ghost" data-act="untrip">Cancel the whole trip</button>` : ''}</div>`) + '</div>';
+        (late ? `<p class="tiny" style="margin:0">You have logged training after this day, so it can’t be un-skipped without moving those sessions.</p>` : `<div class="syncbtns"><button class="btn sm" data-act="unskip">Undo: I’ll train on this day</button></div>`) + '</div>';
       h += `<p class="small muted sec" style="text-align:center">Tomorrow: <button class="btn sm ghost" data-go="${tm1}">${esc(dayTitle(tm1))}</button></p>`;
       return h + '</div>';
     }
     h += missedPrompt(date, r);
-    h += `<section class="hero">${plateHTML(P)}<div><div class="phase">${esc(phaseLine(pd))}</div><h1>${esc(T.t)}</h1><div class="muted small">${esc(T.f)}</div></div></section>`;
+    const tr = pd.trip, ti = tr ? tr.indexOf(date) : -1;
+    h += `<section class="hero">${plateHTML(P)}<div><div class="phase">${tr ? `Travel day ${ti + 1} of ${tr.length}, plan paused` : esc(phaseLine(pd)) + (pd.hold ? ', repeat week' : '')}</div><h1>${esc(T.t)}</h1><div class="muted small">${esc(T.f)}</div></div></section>`;
+    if (tr) h += travelPanel(pd, date);
+    if (pd.hold) { const hb = runOf(date, 'hold'), nx = addDays(hb[hb.length - 1], 1);
+      h += `<div class="banner sec" style="margin-top:14px"><b>Repeat week, day ${hb.indexOf(date) + 1} of ${hb.length}.</b> You’re redoing the last week before the gate. The plan moves on ${esc(fmtMed(nx))}.${laterTrained(addDays(hb[0], -1)) ? '' : ` <button class="btn sm ghost" data-act="unhold" style="min-height:28px">Cancel the repeat</button>`}</div>`; }
     if (pd.deload) h += `<div class="banner deload sec" style="margin-top:14px"><b>Deload week.</b> Same exercises with fewer sets (already reduced below), RPE 6, no drop sets, sprints at 80%.</div>`;
     if (T.test) h += `<div class="banner test" style="margin-top:14px"><b>Benchmark day.</b> Warm up well, test once, and log the results in Progress too.</div>`;
     if (T.intro) h += `<p class="muted" style="margin:14px 0 0">${esc(T.intro)}</p>`;
     if (pd.flex) h += weekPick(pd, date);
+    if (T.kgate) h += kneeGate(T.kgate, date);
     if (pd.phase === 'n0') h += `<div class="banner calm" style="margin-top:14px"><b>Calm phase, no gym yet.</b> Restart is set for ${esc(fmtLong(pd.restart))}${pd.toGo === 1 ? ' (tomorrow)' : ` (in ${pd.toGo} days)`}. The Calm gate on the Back Care tab moves it.</div>`;
     if (back) h += readiness(date);
     if (neck) h += readinessNeck(date);
+    if (knee) h += readinessKnee(date);
     if (pd.phase === 'n0') h += nerveCheck(date);
-    const light = back || neck ? lightFor(date) : null;
+    const light = back || neck || knee ? lightFor(date) : null;
+    if (knee && light === 'red' && !T.rest) h += `<div class="banner sec" style="border-left-color:var(--red)"><b>Red: no running, hopping or heavy leg work today.</b> Isometric holds at 3/10 pain or less, then easy bike, swim or upper body.</div>`;
+    if (knee && !T.rest && !tr && ['k1', 'k2', 'k3'].includes(pd.phase)) h += `<div class="banner sec"><b>Pain rule.</b> Up to 3/10 during is fine, as long as the knee is back to its usual level by tomorrow morning. Stop a set if it climbs past that.</div>`;
     if (neck) h += block('Neck Care routine', neckRoutine(), date, 'n', T.rest ? 'About 10 min, any time today' : 'About 10 min, before you train');
     if (neck && light === 'red' && !T.rest) h += `<div class="banner sec" style="border-left-color:var(--red)"><b>Red: gentle Neck Care and an easy walk today.</b> No loaded training.</div>`;
-    if (T.warm) h += block(T.warm === 'care' ? 'Back Care routine' : T.warm === 'nerve' ? 'Nerve care' : 'Warm-up', WARM[T.warm], date, 'w', T.warm === 'care' ? 'About 15 min' : T.warm === 'nerve' ? 'Extension sequence plus one nerve glide, about 8 min. Repeat the sequence 3–5 times a day.' : T.warm === 'gen' ? 'About 10 min, ending with ramp-up sets' : 'About 8 min');
+    const wk = tr && back ? 'care' : T.warm;
+    if (wk) h += block(wk === 'care' ? 'Back Care routine' : wk === 'nerve' ? 'Nerve care' : wk === 'knee' ? 'Warm-up and tendon prep' : wk === 'krun' ? 'Run warm-up' : 'Warm-up', WARM[wk], date, 'w', wk === 'care' ? 'About 15 min' : wk === 'nerve' ? 'Extension sequence plus one nerve glide, about 8 min. Repeat the sequence 3–5 times a day.' : wk === 'gen' ? 'About 10 min, ending with ramp-up sets' : wk === 'trav' ? 'About 5 min' : 'About 8 min');
     if (back && light === 'red' && !T.rest) h += `<div class="banner sec" style="border-left-color:var(--red)"><b>Red: Back Care routine and an easy walk today.</b> No loaded back or leg work.</div>`;
     if (!T.rest && ['g0', 'g1', 'p0', 'p1'].includes(pd.phase)) h += `<div class="banner sec"><b>How hard?</b> RPE 7 means about 3 good reps left in the set, RPE 8 two, RPE 9 one. When every set reaches the top of its rep range with clean form, add the smallest weight step next time.</div>`;
     const items = T.items.map(it => resolveFor(it, pd));
     h += `<div class="stack sec">${items.map((it, i) => exCard(it, i, date, light, pd)).join('')}</div>`;
     if (T.cool) h += block('Cool-down', T.cool === true ? COOL : COOLS[T.cool], date, 'c', 'About 3–5 min');
-    h += back ? finish(date) : neck ? finish(date, 'Neck') : finishStrength(date);
-    if (r.rested) h += `<div class="banner sec">Skipped: counted as this week’s rest day, so nothing moved. To train after all, pick a session in This week’s sessions.</div>`;
+    h += back ? finish(date) : neck ? finish(date, 'Neck') : knee ? finish(date, 'Knee') : finishStrength(date);
+    if (tr) {
+      if (!laterTrained(tr[0])) h += `<div class="card sec stack"><p style="margin:0">Trip ${esc(fmtMed(tr[0]))} to ${esc(fmtMed(tr[tr.length - 1]))}. Your plan picks up again on ${esc(fmtMed(addDays(tr[tr.length - 1], 1)))}.</p><div class="syncbtns">${trained(rec(date)) ? '' : '<button class="btn sm" data-act="unskip">Not travelling this day</button>'}${tr.length > 1 ? '<button class="btn sm ghost" data-act="untrip">Cancel the whole trip</button>' : ''}</div></div>`;
+    } else if (pd.hold) { /* repeat week: no skip card */ } else if (r.rested) h += `<div class="banner sec">Skipped: counted as this week’s rest day, so nothing moved. To train after all, pick a session in This week’s sessions.</div>`;
     else if (!trained(rec(date)) && date >= S.profile.startDate && !laterTrained(date))
       h += `<section class="card sec skipcard"><div><h3>Not training ${date === t ? 'today' : 'this day'}?</h3><div class="tiny">${restSlot(date) >= 0 ? (T.rest ? 'Today is your rest day, so skipping changes nothing. Just rest.' : `Fasting, ill or busy: skip and ${date === t ? 'today' : 'this day'} becomes this week’s rest day. ${esc(T.t)} stays available on another day this week, and the week still ends on time.`) : `Fasting, ill or busy: skip the day and ${esc(T.rest ? 'the rest day' : T.t)} moves to the next day. The rest of the plan follows, one day later.`}</div></div><div class="syncbtns"><button class="btn sm" data-act="skip">Skip ${date === t ? 'today' : 'this day'}</button><button class="btn sm ghost" data-act="travel">Travelling…</button></div></section>`;
     const tm = addDays(date, 1), pn = pday(tm);
@@ -3464,8 +3786,9 @@ const FAQ_NECK = [
     return h + '</div>';
   }
   // The run of consecutive travel days that includes this date.
-  function tripOf(date) {
-    const out = [date], tv = d => S.days[d] && S.days[d].skip === 'travel';
+  const tripOf = date => runOf(date, 'travel');
+  function runOf(date, kind) {
+    const out = [date], tv = d => S.days[d] && S.days[d].skip === kind;
     for (let d = addDays(date, -1); tv(d); d = addDays(d, -1)) out.unshift(d);
     for (let d = addDays(date, 1); tv(d); d = addDays(d, 1)) out.push(d);
     return out;
@@ -3486,7 +3809,37 @@ const FAQ_NECK = [
     change();
     keep.forEach(([k, w]) => { if (wk(k) !== w) { const o = S.days[k]; delete o.pick; o.u = Date.now(); Cloud.markDay(k); Sync.markDay(S.mode, k); } });
   }
-  const dayTitle = date => { const pd = pday(date); return pd.skipped ? (S.days[date].skip === 'travel' ? 'Travel day' : 'Skipped day') : pd.before ? 'Before the plan starts' : D[pd.dayId].t; };
+  const dayTitle = date => { const pd = pday(date); return pd.travel ? 'Travel: ' + D[pd.dayId].t : pd.skipped ? 'Skipped day' : pd.before ? 'Before the plan starts' : D[pd.dayId].t; };
+  // Travel days: pick the no-gym session for the day (the rotation suggests one), plus the tips for keeping muscle on the road.
+  function travelPanel(pd, date) {
+    const rot = TRAVEL[S.mode === 'knee' ? 'knee' : 'gym'], opts = [...new Set(rot)], locked = trained(rec(date));
+    const lbl = { tr_up: 'Upper', tr_low: 'Legs and core', tr_cond: 'Cindy', tr_rest: 'Rest', trk_str: 'Knee strength', trk_run: 'Run or walk' };
+    return `<div class="card sec stack"><div class="small" style="font-weight:600">Today’s no-gym session</div><div class="seg" role="group" aria-label="Choose a travel session">` +
+      opts.map(id => `<button type="button" data-tp="${id}" aria-pressed="${pd.dayId === id}"${locked && pd.dayId !== id ? ' disabled' : ''}>${lbl[id]}</button>`).join('') + `</div>` +
+      (S.mode === 'knee' ? `<p class="tiny" style="margin:0">Pull-up bar, dip bar and bands also work for the upper body. Keep the knee work going: tendons lose condition faster than you’d think.</p>`
+        : `<details><summary class="small" style="cursor:pointer;font-weight:600">How to keep your muscle on a trip</summary><ul class="rules" style="margin-top:6px">${TRAVEL_TIPS.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${S.mode === 'neck' ? '<p class="tiny" style="margin:0">Neck: amber day, skip pull-ups and dips and do band rows instead.</p>' : S.mode === 'back' ? '<p class="tiny" style="margin:0">Back: do the Back Care routine first, and on an amber day skip Nordics and hanging leg raises.</p>' : ''}</details>`) + `</div>`;
+  }
+  function kneeGate(id, date) {
+    const G = KGATE[id], st = (S.profile.kgate || {})[id] || {}, all = G.every((_, i) => st[i]), last = date === S.date;
+    const canHold = last && !laterTrained(date) && !trained(rec(addDays(date, 1)));
+    return `<div class="card sec gate"><h2 style="margin-bottom:4px">${esc(KGATE_NAME[id])}</h2><p class="muted small">${all ? 'All ticked: move on tomorrow.' : 'Tick each one that is true today.'}</p><ul>` +
+      G.map((g, i) => `<li>${checkBtn(`data-kgate="${id}|${i}"`, st[i], g)}<span>${esc(g)}</span></li>`).join('') + `</ul>` +
+      (!all && canHold ? `<div style="margin-top:12px"><button class="btn sm" data-act="hold">Not yet: repeat the last week</button><p class="tiny" style="margin:6px 0 0">The plan pauses here for 7 days and runs this week’s sessions again. Everything after moves a week later.</p></div>` : '') + `</div>`;
+  }
+  function readinessKnee(date) {
+    const r = rec(date) || {}, yr = rec(addDays(date, -1));
+    let h = `<section class="card sec ready"><h3>How’s your knee right now?</h3><div class="small muted" style="margin:-4px 0 8px">Pain during 5 single-leg decline squats or slow step-downs on the sore leg</div>${painRow('pb', r.pb, 'Knee pain now, 0 to 10')}`;
+    if (trained(yr)) {
+      h += `<div style="margin-top:14px"><div class="small" style="margin-bottom:6px">This morning, compared with before yesterday’s session:</div><div class="seg" role="group" aria-label="Morning check">` +
+        [['same', 'Same or better'], ['stiffer', 'Sorer, settling'], ['worse', 'Clearly worse']].map(([k, l]) => `<button type="button" data-mc="${k}" aria-pressed="${r.mc === k}">${l}</button>`).join('') + '</div></div>';
+    }
+    h += `<div style="margin-top:14px"><div class="small" style="margin-bottom:6px">Your knee today</div><div class="seg" role="group" aria-label="Knee today">` +
+      [['none', 'Normal'], ['some', 'Stiff or achy, eases once warm'], ['worse', 'Swollen, hot, or giving way']].map(([k, l]) => `<button type="button" data-lg="${k}" aria-pressed="${r.lg === k}">${l}</button>`).join('') + '</div></div>';
+    const L = lightFor(date);
+    if (L) { const o = KNEE_LIGHTS.find(l => l.k === L); h += `<div class="light ${L}" role="status"><span class="dot"></span><div><b>${esc(o.t)}</b><div class="small">${esc(o.do)}</div></div></div>`; }
+    else h += `<p class="tiny" style="margin:10px 0 0">Tap a number before you train. It sets today’s green, amber or red guidance.</p>`;
+    return h + '</section>';
+  }
   const laterTrained = date => Object.keys(S.days).some(d => d > date && trained(S.days[d]));
   // On today: yesterday was a planned session with nothing logged. Offer to move it to today.
   // A day that counts as rest: a logged session, or a skipped day that used up the week's rest slot.
@@ -3598,8 +3951,15 @@ const FAQ_NECK = [
     let warn = '';
     const flagged = it.key || RISKY.includes(it.x) || BARBELL.includes(it.x) || it.x === 'dbrdl' || /^bext|^sext/.test(it.x);
     const easy = it.x === 'walk' || it.x === 'bike';
-    const neck = S.mode === 'neck';
-    if (neck) {
+    const neck = S.mode === 'neck', kn = S.mode === 'knee';
+    const runX = ['run', 'longrun', 'tempo', 'walkrun', 'strides'], springX = ['pogo', 'askip', 'hop_sl', 'boxjump', 'broadjump', 'latbound', 'cindy'];
+    if (kn) {
+      if (light === 'red' && !easy && it.x !== 'spanish' && (['legs', 'knee', 'athletic'].includes(E.c))) warn = `<div class="warnline red">Red today: skip this. Isometric holds and an easy bike or swim instead.</div>`;
+      else if (light === 'amber' && !easy && it.x !== 'spanish') {
+        const a = runX.includes(it.x) ? (it.x === 'tempo' || it.x === 'strides' ? 'run it all easy, no fast parts, or bike instead.' : 'easy pace, about a third shorter, flat route. Or bike instead.') : springX.includes(it.x) ? 'skip it today.' : ['legs', 'knee'].includes(E.c) ? 'keep last session’s load and depth, no progression. Stop the set if pain passes 4/10.' : '';
+        if (a) warn = `<div class="warnline amber">Amber today: ${a}</div>`;
+      }
+    } else if (neck) {
       const a = NECK_AMBER[it.x] || (['push', 'pull'].includes(E.c) ? 'keep last session’s load, no progression.' : '');
       if (light === 'red' && !easy) warn = `<div class="warnline red">Red today: skip this. Gentle Neck Care and an easy walk instead.</div>`;
       else if (light === 'amber' && !easy && a) warn = `<div class="warnline amber">Amber today: ${a}</div>`;
@@ -3626,12 +3986,12 @@ const FAQ_NECK = [
     if (L === 'x') {
       return `<div class="sets"><div class="ticks">${range(it.s).map(j => checkBtn(`data-tick="${key}|${j}"`, logged[j] && logged[j][2], `Round ${j + 1} done`)).join('')}</div></div>`;
     }
-    const units = { wr: ['kg', 'reps'], r: ['reps'], t: ['s'], wd: ['kg', 'm'], min: ['min'], cm: ['cm'] }[L] || ['kg', 'reps'];
-    const n = L === 'min' ? 1 : it.s;
+    const units = { wr: ['kg', 'reps'], r: ['reps'], t: ['s'], wd: ['kg', 'm'], min: ['min'], cm: ['cm'], run: ['km', 'min'] }[L] || ['kg', 'reps'];
+    const n = L === 'min' || L === 'run' ? 1 : it.s;
     let h = '<div class="sets">';
     for (const j of range(n)) {
       const s = logged[j] || [], ph = last && last.sets[j] ? last.sets[j] : [];
-      h += `<div class="setrow${units.length === 1 ? ' one' : ''}${s[2] ? ' done' : ''}" data-row="${key}|${j}"><div class="sn">${L === 'min' ? 'Time' : 'Set ' + (j + 1)}</div>` +
+      h += `<div class="setrow${units.length === 1 ? ' one' : ''}${s[2] ? ' done' : ''}" data-row="${key}|${j}"><div class="sn">${L === 'min' ? 'Time' : L === 'run' ? 'Run' : 'Set ' + (j + 1)}</div>` +
         units.map((u, k) => `<label class="fld"><input type="text" inputmode="decimal" autocomplete="off" data-in="${key}|${j}|${k}" value="${esc(s[k] || '')}" placeholder="${esc(ph[k] || '')}" aria-label="Set ${j + 1} ${u}"><span>${u}</span></label>`).join('') +
         checkBtn(`data-tick="${key}|${j}"`, s[2], `Set ${j + 1} done`) + '</div>';
     }
@@ -3676,9 +4036,9 @@ const FAQ_NECK = [
     return h + '</div>';
   }
   function vGuide() {
-    let h = `<h2 style="margin-top:6px">How to use this plan</h2><p class="muted">Two years of training for any healthy adult: muscle, strength, a strong core and real athleticism, with no deadlifts.${S.mode === 'neck' ? ' Every day starts with the 10-minute Neck Care routine and a neck check-in; the Neck care tab explains both.' : ''}</p>`;
-    h += `<div class="stack sec">${GUIDE_G.map(g => `<div class="card"><h3 style="margin-bottom:6px">${esc(g.h)}</h3>${g.p ? `<p class="small" style="margin:0">${esc(g.p)}</p>` : ''}${g.li ? `<ul class="rules">${g.li.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`;
-    h += `<div class="card sec faq"><h2 style="margin-bottom:4px">Questions</h2>${FAQ_G.map(f => `<details><summary><span>${esc(f.q)}</span>${I.caret}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`;
+    let h = `<h2 style="margin-top:6px">How to use this plan</h2><p class="muted">${S.mode === 'knee' ? 'About a year from a sore patellar tendon to a comfortable marathon: settle the pain, rebuild tendon strength, bring running back, then build to 42.2 km.' : `Two years of training for any healthy adult: muscle, strength, a strong core and real athleticism, with no deadlifts.${S.mode === 'neck' ? ' Every day starts with the 10-minute Neck Care routine and a neck check-in; the Neck care tab explains both.' : ''}`}</p>`;
+    h += `<div class="stack sec">${(S.mode === 'knee' ? GUIDE_K : GUIDE_G).map(g => `<div class="card"><h3 style="margin-bottom:6px">${esc(g.h)}</h3>${g.p ? `<p class="small" style="margin:0">${esc(g.p)}</p>` : ''}${g.li ? `<ul class="rules">${g.li.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`;
+    h += `<div class="card sec faq"><h2 style="margin-bottom:4px">Questions</h2>${(S.mode === 'knee' ? FAQ_K : FAQ_G).map(f => `<details><summary><span>${esc(f.q)}</span>${I.caret}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`;
     h += `<p class="tiny sec">General guidance for healthy adults, not medical advice. If you have an injury, a heart condition or are new to exercise after a long break, check with a doctor or physio first.</p>`;
     return h;
   }
@@ -3689,6 +4049,7 @@ const FAQ_NECK = [
     else if (id === 'g1') dates = `${fmtMed(R[0].from)} to ${fmtYear(R[0].to)}, 6 weeks`;
     else if (id === 'n0') dates = `From ${fmtMed(S.profile.calmStart || todayStr())} until you pass the Calm gate. Restart is set for ${fmtMed(S.profile.startDate)}.`;
     else if (id === 'p0' || id === 'p1') dates = `${fmtMed(R[0].from)} to ${fmtYear(R[0].to)}${id === 'p1' ? ', 6 weeks' : bridgeDays(R[0].from) ? `, 10 days plus ${bridgeDays(R[0].from)} bridge day${bridgeDays(R[0].from) > 1 ? 's' : ''}` : ', 10 days'}`;
+    else if (id[0] === 'k') dates = id === 'k7' ? 'After race day, ongoing' : `${fmtMed(R[0].from)} to ${fmtYear(R[0].to)}, ${P.weeks} weeks${P.gate ? ', ending with a gate check' : ''}`;
     else dates = `${P.weeks} weeks, repeated in each of the six 16-week cycles`;
     let h = `<div class="phasehead">${plateHTML(P)}<div><h2>${esc(P.name)}</h2><div class="muted small">${esc(dates)}</div></div></div>`;
     h += `<p>${esc(P.goal)}</p><ul class="rules">${P.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -3702,14 +4063,18 @@ const FAQ_NECK = [
       }).join('') + '</div></div>';
       ids = [...new Set(P.days || P.week)];
     } else {
-      h += `<div class="card sec"><h3 style="margin-bottom:6px">Weekly schedule</h3><div class="week">` + P.week.map((d, i) => `<div class="wrow${D[d].rest ? ' rest' : ''}"><div class="wd">${WDN[i]}</div><div class="t">${esc(D[d].t)}</div><div class="tiny">${esc(D[d].f.replace(/^About /, ''))}</div></div>`).join('') + '</div>' +
+      h += `<div class="card sec"><h3 style="margin-bottom:6px">Weekly schedule</h3><div class="week">` + P.week.map((d, i) => `<div class="wrow${D[d].rest ? ' rest' : ''}"><div class="wd">${WDN[S.mode === 'knee' ? (weekdayIdx(S.profile.startDate) + i) % 7 : i]}</div><div class="t">${esc(D[d].t)}</div><div class="tiny">${esc(D[d].f.replace(/^About /, ''))}</div></div>`).join('') + '</div>' +
+        (P.gate ? `<p class="tiny" style="margin:8px 0 0">The last day of week ${P.weeks} is the gate check. Not ready? Repeat the last week from that day’s screen.</p>` : '') +
+        (P.race ? `<p class="tiny" style="margin:8px 0 0">The last day of week ${P.weeks} is race day.</p>` : '') +
         (P.test ? `<p class="tiny" style="margin:8px 0 0">In week ${P.test.week}, ${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][P.test.wd]} is benchmark day instead.</p>` : '') +
         `<p class="tiny" style="margin:8px 0 0">${S.profile.flex === false ? 'This is the fixed order.' : 'This is the default order. On the Today tab you can do the week’s sessions, rest day included, in any order.'} A skipped day moves everything after it back one day.</p>` + '</div>';
       ids = [...new Set(P.week)];
       if (P.test) ids.push(P.test.day);
+      if (P.race) ids.push(P.race);
     }
     h += `<div class="stack sec">` + ids.filter(d => !D[d].rest).map(d => sessionDetails(D[d], id)).join('') + '</div>';
     h += id === 'n0' ? `<p class="tiny sec">Every Calm day starts with nerve care: the extension sequence and the one nerve glide your physio picked.</p>`
+      : S.mode === 'knee' ? `<p class="tiny sec">Strength sessions start with a warm-up and tendon prep, runs with a short run warm-up. Log each morning’s knee check on the Today tab: it sets the green, amber or red guidance.</p>`
       : S.mode !== 'back' ? `<p class="tiny sec">${S.mode === 'neck' ? 'Every day starts with the Neck Care routine. ' : ''}Every gym session starts with a 10-minute warm-up and ramp-up sets, and ends with a hip-flexor stretch and an easy walk. Exercise swaps between cycles happen automatically on the Today tab.</p>`
       : `<p class="tiny sec">Every gym session starts with the warm-up (bike plus the back-care “big three”) and ends with the hip-flexor stretch and child’s pose.</p>`;
     return h;
@@ -3772,6 +4137,7 @@ const FAQ_NECK = [
     const M = MODES[S.mode], back = S.mode === 'back', t = todayStr();
     const calmOn = back && S.profile.calm !== false && validYmd(S.profile.calmStart) && S.profile.calmStart < S.profile.startDate;
     const R = (calmOn ? [{ phase: 'n0', from: S.profile.calmStart, to: addDays(S.profile.startDate, -1) }] : []).concat(calRanges());
+    if (S.mode === 'knee') return vKneeRoad(R, t);
     let h = `<h2 style="margin-top:6px">Two years, loaded like a bar</h2><p class="muted">Each block is colour-coded like competition plates: the heavier the plate, the heavier the training. Width shows how long each block lasts. Tap a plate to open it.</p>`;
     h += `<div class="card sleeve">${plateBar(R, t)}</div><div class="legend">` + (calmOn ? ['n0'] : []).concat(M.legend).map(id => `<span>${plateHTML(PHASES[id], true)} ${esc(PHASES[id].name)}</span>`).join('') + '</div>';
     h += `<div class="sec"><h3 style="margin-bottom:8px">What changes each cycle</h3><div class="stack">` + M.cycles().map(c => {
@@ -3783,6 +4149,52 @@ const FAQ_NECK = [
     }).join('') + `</div><p class="tiny" style="margin:10px 0 0">${back ? 'Extension targets assume about 80 kg of body weight; scale to yours. The ★ main lifts stay the same through a cycle, and the accessory swaps listed here happen automatically on the Today tab.' : 'The ★ main lifts stay the same through a cycle. The accessory swaps listed here happen automatically on the Today tab.'}</p></div>`;
     h += `<div class="card sec tblwrap"><h3 style="margin-bottom:6px">Benchmarks to work toward</h3><table class="tbl"><thead><tr><th>Test</th><th>Target</th></tr></thead><tbody>${M.bench().map(b => `<tr><td>${esc(b.n)}</td><td>${esc(b.tgt(S.profile.bw))}</td></tr>`).join('')}</tbody></table><p class="tiny" style="margin:8px 0 0">Tested in the last week of every Athletic power block. Log results under Progress.${back ? '' : ' Targets suit an average-build adult after about two years of steady training; scale them to your own starting point.'}</p></div>`;
     return h;
+  }
+
+  function vKneeRoad(R, t) {
+    const M = MODES.knee, race = R.find(r => r.phase === 'k6');
+    let h = `<h2 style="margin-top:6px">Knee to marathon, loaded like a bar</h2><p class="muted">Each phase is colour-coded like competition plates: the heavier the plate, the bigger the load on your knee. Width shows how long each phase lasts. Tap a plate to open it.</p>`;
+    h += `<div class="card sleeve">${plateBar(R, t)}</div><div class="legend">` + M.legend.map(id => `<span>${plateHTML(PHASES[id], true)} ${esc(PHASES[id].name)}</span>`).join('') + '</div>';
+    h += `<div class="card sec"><h3 style="margin-bottom:6px">Milestones</h3><div class="week">` + R.map(r => { const P = PHASES[r.phase], now = t >= r.from && t <= r.to;
+      return `<div class="wrow${now ? ' now' : ''}"><div class="wd">${esc(fmtShort(r.from))}</div><div class="t">${esc(P.name)}${now ? ', you are here' : ''}<div class="tiny">${esc(P.goal)}</div></div><button class="btn sm ghost" data-plan="${r.phase}">Open</button></div>`; }).join('') +
+      `<div class="wrow"><div class="wd">${esc(fmtShort(race.to))}</div><div class="t"><b>Race day: marathon</b></div><button class="btn sm ghost" data-go="${race.to}">Open</button></div></div>` +
+      `<p class="tiny" style="margin:8px 0 0">Dates assume every gate is passed first time. Repeating a week, skipping a day or a trip moves every later date.</p></div>`;
+    h += `<div class="card sec tblwrap"><h3 style="margin-bottom:6px">Benchmarks to work toward</h3><table class="tbl"><thead><tr><th>Test</th><th>Target</th></tr></thead><tbody>${M.bench().map(b => `<tr><td>${esc(b.n)}</td><td>${esc(b.tgt(S.profile.bw))}</td></tr>`).join('')}</tbody></table></div>`;
+    return h;
+  }
+  function vKneeCare() {
+    const t = todayStr(), r = rec(t) || {}, L = lightFor(t);
+    let h = `<div class="col"><section class="carehero"><div class="figbox" style="cursor:default">${FIG.staticSVG('spanish', { label: 'Spanish squat hold' })}</div>
+      <div><h1 style="font-size:clamp(1.8rem,6vw,2.4rem)">Your knee</h1><p class="muted" style="margin:6px 0 0">Patellar tendon pain is an overload problem: the tendon has been asked to do more than it was ready for. It gets better with load that rises step by step while pain stays low, not with rest alone. This tab has the daily holds, the pain rules and the gates between phases.</p>
+      ${L ? `<p class="small" style="margin-top:8px">Today: <b>${esc(KNEE_LIGHTS.find(l => l.k === L).t)}</b> (pain ${r.pb == null ? 'not logged' : r.pb + '/10'})</p>` : `<p class="small" style="margin-top:8px"><button class="btn sm" data-tab="today">Log today’s knee check</button></p>`}</div></section>`;
+    h += `<div class="sec"><h2 style="margin-bottom:10px">Traffic-light rules</h2><div class="lights">${KNEE_LIGHTS.map(l => `<div class="light ${l.k}"><span class="dot"></span><div><b>${esc(l.t)}</b><div class="small" style="margin:4px 0">${esc(l.when)}</div><div class="small">${esc(l.do)}</div></div></div>`).join('')}</div></div>`;
+    h += block('Tendon care: isometric holds', KNEE_ISO, t, 'k', 'Eases tendon pain for a few hours');
+    h += `<div class="card sec"><h3 style="margin-bottom:6px">Running with a tendon</h3><ul class="rules">${KNEE_RULES.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    h += ['k1', 'k2', 'k3'].map(g => { const st = (S.profile.kgate || {})[g] || {}; return `<div class="card sec gate"><h2 style="margin-bottom:4px">${esc(KGATE_NAME[g])}</h2><p class="muted small">Checked on the last day of ${esc(PHASES[g].name)}. Not ready? Repeat the last week from that day’s screen.</p><ul>` +
+      KGATE[g].map((x, i) => `<li>${checkBtn(`data-kgate="${g}|${i}"`, st[i], x)}<span>${esc(x)}</span></li>`).join('') + '</ul></div>'; }).join('');
+    h += `<div class="flag sec" role="note"><h3 style="margin-bottom:6px">When to get medical help</h3><p class="small" style="margin:0">${esc(KNEE_REDFLAGS)}</p></div>`;
+    h += `<div class="card sec faq"><h2 style="margin-bottom:4px">Questions</h2>${FAQ_K.map(f => `<details><summary><span>${esc(f.q)}</span>${I.caret}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`;
+    h += `<p class="tiny sec">General guidance, not a diagnosis. If a physio is treating your knee, show them this plan and follow their advice first.</p>`;
+    return h + '</div>';
+  }
+  function vKneeProgress() {
+    const t = todayStr(), days = Object.keys(S.days).sort(), done = days.filter(d => S.days[d].done), pdT = pday(t);
+    const RUNS = ['run', 'longrun', 'tempo', 'walkrun'], km = d => Object.entries((S.days[d] || {}).sets || {}).reduce((a, [k, arr]) => a + (RUNS.includes(k.split(':')[1]) ? (parseFloat(((arr || [])[0] || [])[0]) || 0) : 0), 0);
+    const wk0 = addDays(t, -((parseD(t).getUTCDay() + 6) % 7)), weeks = range(12).map(i => addDays(wk0, (i - 11) * 7));
+    const wkm = weeks.map(w => range(7).reduce((a, j) => a + km(addDays(w, j)), 0)), longest = days.reduce((m, d) => Math.max(m, km(d)), 0);
+    const since = pdT.before ? 0 : diffDays(t, pdT.start) + 1;
+    let h = `<div class="col"><div class="stats"><div class="stat"><div class="v">${done.length}</div><div class="k">Sessions completed</div></div><div class="stat"><div class="v">${Math.round(wkm[11] * 10) / 10}</div><div class="k">km this week</div></div><div class="stat"><div class="v">${Math.round(longest * 10) / 10}</div><div class="k">Longest run, km</div></div></div>`;
+    const from = addDays(t, -55), pts = range(56).map(i => { const d = addDays(from, i), r = S.days[d]; return { d, pb: r && r.pb, pa: r && r.pa }; });
+    h += `<section class="card sec chart"><div class="sec-h"><h3>Knee pain, last 8 weeks</h3><span class="tiny"><span style="color:var(--ink)">●</span> morning check  <span style="color:var(--accent)">●</span> after</span></div>` +
+      (pts.some(p => p.pb != null || p.pa != null) ? painChart(pts) : `<div class="empty">Log your knee check on the Today tab and your trend appears here.</div>`) + '</section>';
+    const mx = Math.max(10, ...wkm), W = 320, H = 120, l = 18, b = 20, tp = 6, bw = (W - l - 6) / 12, Y = v => tp + (H - tp - b) * (1 - v / mx);
+    h += `<section class="card sec chart"><h3 style="margin-bottom:8px">Running km per week</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Running distance per week, last 12 weeks">` +
+      wkm.map((v, i) => `<rect x="${(l + i * bw + 2).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${(H - b - Y(v)).toFixed(1)}" rx="2" fill="${i === 11 ? 'var(--accent)' : 'var(--ink3)'}"><title>${esc(fmtShort(weeks[i]))}: ${Math.round(v * 10) / 10} km</title></rect>`).join('') +
+      `<text x="${l}" y="${H - 4}" font-size="10" fill="var(--ink3)">${esc(fmtShort(weeks[0]))}</text><text x="${W - 6}" y="${H - 4}" font-size="10" fill="var(--ink3)" text-anchor="end">This week</text><text x="2" y="${tp + 8}" font-size="10" fill="var(--ink3)">${Math.round(mx)}</text></svg></section>`;
+    h += extChart('Leg press progress', ['legpress']);
+    h += extChart('Split squat progress', ['bss']);
+    h += extChart('Single-leg calf raise progress', ['calf_sl']);
+    return h + benchCard() + '</div>';
   }
 
   /* back care */
@@ -3838,7 +4250,7 @@ const FAQ_NECK = [
   function vLib() {
     const q = S.libQ.trim().toLowerCase(), cat = S.libCat;
     // Each plan hides the other plans' care categories; the neck plan borrows two upper-back drills from back care.
-    const hidden = S.mode === 'back' ? ['neck'] : S.mode === 'neck' ? ['care', 'spine'] : ['care', 'spine', 'neck'];
+    const hidden = S.mode === 'back' ? ['neck', 'knee'] : S.mode === 'neck' ? ['care', 'spine', 'knee'] : S.mode === 'knee' ? ['care', 'spine', 'neck'] : ['care', 'spine', 'neck', 'knee'];
     const catOf = id => S.mode === 'neck' && (id === 'tspine' || id === 'proneY') ? 'neck' : EX[id].c;
     const categories = CATS.filter(([k]) => !hidden.includes(k));
     const visibleCat = hidden.includes(cat) ? 'all' : cat;
@@ -3852,6 +4264,7 @@ const FAQ_NECK = [
 
   /* progress */
   function vProgress() {
+    if (S.mode === 'knee') return vKneeProgress();
     if (S.mode !== 'back') return vStrengthProgress();
     const t = todayStr(), days = Object.keys(S.days).sort();
     const done = days.filter(d => S.days[d].done);
@@ -3995,8 +4408,8 @@ const FAQ_NECK = [
     const P = S.profile, start = P.startDate;
     const sw = (k, l, d) => `<div class="setrow2"><div><div style="font-weight:600">${esc(l)}</div>${d ? `<div class="tiny">${esc(d)}</div>` : ''}</div><button class="switch" role="switch" aria-checked="${!!P[k]}" data-sw="${k}" aria-label="${esc(l)}"></button></div>`;
     let h = `<div class="sheet-h"><h2>Settings</h2><button class="iconbtn" data-act="close" aria-label="Close">${I.close}</button></div>
-      <div class="setrow2"><div><div style="font-weight:600">Workout plan</div><div class="tiny">Each plan has its own settings and workout log on this browser.</div></div><div class="seg" role="group" aria-label="Choose workout plan"><button type="button" data-mode="back" aria-pressed="${S.mode === 'back'}">Back-safe</button><button type="button" data-mode="strength" aria-pressed="${S.mode === 'strength'}">Build (2-year)</button><button type="button" data-mode="neck" aria-pressed="${S.mode === 'neck'}">Build + Neck care</button></div></div>
-      <div class="setrow2"><div><div style="font-weight:600">${S.mode === 'back' ? 'Restart starts (Day 1)' : 'Plan start date'}</div><div class="tiny">${S.mode === 'back' ? `Day 1 of Restart is ${esc(fmtLong(start))}. The Calm gate on the Back Care tab can set this for you.` : `Day 1 of the Start week is ${esc(fmtLong(start))}. Foundation begins on the following Monday.`}</div></div><label class="fld" style="width:160px"><input type="date" data-start-date value="${esc(start)}" aria-label="${S.mode === 'back' ? 'Restart start date' : 'Plan start date'}"></label></div>
+      <div class="setrow2"><div><div style="font-weight:600">Workout plan</div><div class="tiny">Each plan has its own settings and workout log on this browser.</div></div><div class="seg" role="group" aria-label="Choose workout plan"><button type="button" data-mode="back" aria-pressed="${S.mode === 'back'}">Back-safe</button><button type="button" data-mode="strength" aria-pressed="${S.mode === 'strength'}">Build (2-year)</button><button type="button" data-mode="neck" aria-pressed="${S.mode === 'neck'}">Build + Neck care</button><button type="button" data-mode="knee" aria-pressed="${S.mode === 'knee'}">Knee to marathon</button></div></div>
+      <div class="setrow2"><div><div style="font-weight:600">${S.mode === 'back' ? 'Restart starts (Day 1)' : 'Plan start date'}</div><div class="tiny">${S.mode === 'back' ? `Day 1 of Restart is ${esc(fmtLong(start))}. The Calm gate on the Back Care tab can set this for you.` : S.mode === 'knee' ? `Day 1 of Settle is ${esc(fmtLong(start))}. Each plan week starts on this weekday.` : `Day 1 of the Start week is ${esc(fmtLong(start))}. Foundation begins on the following Monday.`}</div></div><label class="fld" style="width:160px"><input type="date" data-start-date value="${esc(start)}" aria-label="${S.mode === 'back' ? 'Restart start date' : 'Plan start date'}"></label></div>
       ${S.mode === 'back' ? sw('calm', 'Include the Calm phase', 'Nerve-friendly home routine before Restart') + (P.calm !== false ? `<div class="setrow2"><div><div style="font-weight:600">Calm phase starts</div><div class="tiny">It runs until the day before Restart.</div></div><label class="fld" style="width:160px"><input type="date" data-calm-start value="${esc(P.calmStart || '')}" aria-label="Calm phase start date"></label></div>` : '') : ''}
       <div class="setrow2"><div><div style="font-weight:600">Body weight</div><div class="tiny">Used for benchmark targets</div></div><label class="fld" style="width:120px"><input type="text" inputmode="decimal" data-bw value="${esc(P.bw || '')}" placeholder="80" aria-label="Body weight in kg"><span>kg</span></label></div>
       <div class="setrow2"><div><div style="font-weight:600">Travel days</div><div class="tiny">Pause the plan for a trip; it resumes the day after.</div></div><button class="btn sm" data-act="travel">Add a trip</button></div>
@@ -4057,10 +4470,10 @@ const FAQ_NECK = [
     FIG.unobserveAll(m);
     if (S.mode === 'strength' && S.tab === 'care') S.tab = 'today';
     const tabSet = [['today', 'Today', I.today], ['plan', 'Plan', I.plan]];
-    if (S.mode !== 'strength') tabSet.push(['care', S.mode === 'neck' ? 'Neck care' : 'Back care', I.care]);
+    if (S.mode !== 'strength') tabSet.push(['care', S.mode === 'neck' ? 'Neck care' : S.mode === 'knee' ? 'Knee care' : 'Back care', I.care]);
     tabSet.push(['lib', 'Exercises', I.lib], ['prog', 'Progress', I.prog]);
     if ($('.tabs').dataset.mode !== S.mode) { $('.tabs').innerHTML = tabSet.map(([k, l, ic]) => `<button type="button" data-tab="${k}">${ic}<span>${l}</span></button>`).join(''); $('.tabs').dataset.mode = S.mode; }
-    const v = { today: vToday, plan: vPlan, care: S.mode === 'neck' ? vNeckCare : vCare, lib: vLib, prog: vProgress }[S.tab] || vToday;
+    const v = { today: vToday, plan: vPlan, care: S.mode === 'neck' ? vNeckCare : S.mode === 'knee' ? vKneeCare : vCare, lib: vLib, prog: vProgress }[S.tab] || vToday;
     m.innerHTML = v();
     mountLive(m);
     $$('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false'));
@@ -4163,6 +4576,20 @@ const FAQ_NECK = [
       if (laterTrained(tr[0])) return;
       movePlan(tr[0], () => tr.forEach(x => { const r = rec(x, true); delete r.skip; r.u = Date.now(); Cloud.markDay(x); Sync.markDay(S.mode, x); }));
       saveLocal(); return render(true);
+    }
+    if (d.tp) { const r = rec(S.date, true); if (trained(r)) return; r.tp = d.tp; touch(S.date); return render(true); }
+    if (d.kgate) { const [g, i] = d.kgate.split('|'); const G = S.profile.kgate = S.profile.kgate || {}; const o = G[g] = G[g] || {}; o[i] = !o[i]; touchProf(); return render(true); }
+    if (d.act === 'hold') {
+      const x = addDays(S.date, 1);
+      if (S.date < S.profile.startDate || laterTrained(S.date)) return;
+      movePlan(x, () => { for (let j = 0; j < 7; j++) { const z = addDays(x, j), r = rec(z, true); delete r.pick; r.skip = 'hold'; r.u = Date.now(); Cloud.markDay(z); Sync.markDay(S.mode, z); } });
+      saveLocal(); return go('today', x);
+    }
+    if (d.act === 'unhold') {
+      const hb = runOf(S.date, 'hold');
+      if (laterTrained(addDays(hb[0], -1))) return;
+      movePlan(hb[0], () => hb.forEach(z => { const r = rec(z, true); delete r.skip; r.u = Date.now(); Cloud.markDay(z); Sync.markDay(S.mode, z); }));
+      saveLocal(); return go('today', addDays(hb[0], -1));
     }
     if (d.act === 'seen') { const r = rec(d.d, true); r.seen = true; touch(d.d); return render(true); }
     if (d.act === 'done' || d.act === 'undone') { const r = rec(S.date, true); r.done = d.act === 'done'; r.doneAt = r.done ? Date.now() : null; touch(S.date); return render(true); }

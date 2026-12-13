@@ -19,7 +19,7 @@
  * Rate limit: 120 requests per minute per IP (hashed). Responses are never cached. Same-origin only. */
 const crypto = require('node:crypto');
 
-const ALPHA = 'ABCDEFGHJKMNPQRSTVWXYZ23456789', MODES = ['back', 'strength', 'neck'];
+const ALPHA = 'ABCDEFGHJKMNPQRSTVWXYZ23456789', MODES = ['back', 'strength', 'neck', 'knee'];
 const MAX_BODY = 512 * 1024, MAX_REC = 16 * 1024, MAX_DAYS = 400, RL_MAX = 120, DAY = 864e5;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
