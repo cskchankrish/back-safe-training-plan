@@ -2948,6 +2948,22 @@ Object.assign(EX, {
     cues: ['Each round: 5 pull-ups, 10 push-ups, 15 air squats.', 'Do as many rounds as you can in 20 min at a steady pace you can hold.', 'Break the pull-ups into smaller sets early, before you fail a rep.'],
     avoid: 'Sprinting the first 5 minutes and grinding the rest.' },
 });
+Object.assign(EX, {
+  tibraise: { n: 'Tibialis raise', c: 'legs', m: 'Shins (tibialis anterior)', eq: 'Wall', log: 'r',
+    cues: ['Lean your back against a wall with your heels about 30 cm out in front.', 'Pull your toes up toward your shins as high as you can, heels staying on the floor.', 'Lower over 2 s. Stand closer to the wall to make it easier.'],
+    avoid: 'Bending at the hips to cheat the toes up.' },
+  kneedrive: { n: 'Banded knee drive', c: 'legs', m: 'Hip flexors (psoas, front of the thigh)', eq: 'Mini band around both feet, or a cable ankle strap', log: 'r',
+    cues: ['Stand tall on one leg, holding something for balance, with the band around both feet.', 'Drive the free knee up to hip height against the band, toes pulled up.', 'Lower over 2 s and repeat; then switch legs.'],
+    avoid: 'Leaning back or rounding the lower back to lift the knee higher.' },
+});
+FIGS.tibraise = FIGS.calf_stand; FIGS.kneedrive = FIGS.sprint;
+// Which lower-body muscle groups each exercise trains, so each knee-plan session and week can show its coverage.
+const LEG_GROUPS = [['quads', 'Quads'], ['hams', 'Hamstrings'], ['glutes', 'Glutes'], ['gmed', 'Outer hips'], ['adductors', 'Inner thighs'], ['hipflex', 'Hip flexors'], ['calves', 'Calves'], ['soleus', 'Deep calves (soleus)'], ['tib', 'Shins']];
+const LEG_MAP = { spanish: ['quads'], legext_iso: ['quads'], wallsit: ['quads'], legext: ['quads'], decline: ['quads'], legpress: ['quads', 'glutes'], hack: ['quads', 'glutes'], goblet: ['quads', 'glutes'],
+  bss: ['quads', 'glutes'], stepdown: ['quads', 'gmed'], curl_seated: ['hams'], curl_lying: ['hams'], nordic: ['hams'], dbrdl: ['hams', 'glutes'], slrdl: ['hams', 'glutes', 'gmed'],
+  bridge: ['glutes'], hipthrust: ['glutes'], slbridge: ['glutes', 'hams'], sideabd: ['gmed'], abduct: ['gmed'], clam: ['gmed'], copen: ['adductors'], adduct: ['adductors'],
+  kneedrive: ['hipflex'], hangknee: ['hipflex'], calf_stand: ['calves'], calf_sl: ['calves'], calf_seated: ['soleus'], tibraise: ['tib'] };
+const legGroups = items => LEG_GROUPS.filter(([g]) => items.some(it => (LEG_MAP[it.x] || []).includes(g)));
 FIGS.spanish = FIGS.wallsit; FIGS.legext_iso = FIGS.legext; FIGS.decline = FIGS.goblet; FIGS.stepdown = FIGS.bss;
 FIGS.calf_sl = FIGS.calf_stand; FIGS.slrdl = FIGS.dbrdl; FIGS.slbridge = FIGS.bridge; FIGS.pogo = FIGS.boxjump; FIGS.askip = FIGS.sprint;
 FIGS.hop_sl = FIGS.latbound; FIGS.walkrun = FIGS.sprint; FIGS.run = FIGS.sprint; FIGS.longrun = FIGS.sprint; FIGS.tempo = FIGS.sprint; FIGS.strides = FIGS.sprint;
@@ -2964,13 +2980,13 @@ const KPAIN_N = 'Pain 3/10 or less during, and back to normal by the next mornin
 
 day('krest', { t: 'Rest and recover', f: 'Recovery day', warm: null, cool: false, rest: true,
   intro: 'No training. Sleep 7–9 hours and get your steps in. If your knee is achy, 3–5 isometric holds usually settle it.', items: [{ x: 'walk', s: 1, r: '20–40 min easy', log: 'min' }] });
-day('k1_gymA', { t: 'Tendon calm-down: hips and calves', f: 'About 45 min, gym or home', warm: 'knee', cool: 'gen',
+day('k1_gymA', { t: 'Tendon calm-down: hips, hamstrings and calves', f: 'About 45 min, gym or home', warm: 'knee', cool: 'gen',
   intro: 'Settle the tendon with isometric holds while you strengthen everything around the knee. No running or jumping yet.',
-  items: [ISO(), { x: 'bridge', s: 3, r: '12–15, 2 s hold', rest: 60, log: 'r' }, { x: 'sideabd', s: 3, r: '15 each side', rest: 45, log: 'r' }, { x: 'curl_seated', s: 3, r: '12', rest: 60, rpe: '7' },
-    { x: 'calf_stand', s: 3, r: '15, 2 s pause at the bottom', rest: 60 }, { x: 'deadbug', s: 2, r: '8 each side', rest: 45 }, { x: 'bike', s: 1, r: '15 min easy', log: 'min' }] });
-day('k1_gymB', { t: 'Isometrics and the back of the legs', f: 'About 45 min, gym or home', warm: 'knee', cool: 'gen',
+  items: [ISO(), { x: 'bridge', s: 3, r: '12–15, 2 s hold', rest: 60, log: 'r' }, { x: 'curl_seated', s: 3, r: '12', rest: 60, rpe: '7' }, { x: 'sideabd', s: 3, r: '15 each side', rest: 45, log: 'r' },
+    { x: 'copen', s: 2, r: '15–20 s each side', rest: 45, log: 't' }, { x: 'calf_stand', s: 3, r: '15, 2 s pause at the bottom', rest: 60 }, { x: 'tibraise', s: 2, r: '15–20', rest: 45 }, { x: 'kneedrive', s: 2, r: '10 each leg', rest: 45 }] });
+day('k1_gymB', { t: 'Isometrics, hinge and inner thighs', f: 'About 45 min, gym or home', warm: 'knee', cool: 'gen',
   items: [ISO(), { x: 'slbridge', s: 3, r: '10–12 each leg', rest: 60 }, { x: 'dbrdl', s: 3, r: '10', rest: 90, rpe: '7', n: 'Soft knees: this is a hip hinge, not a squat, so it barely loads the tendon.' },
-    { x: 'calf_seated', s: 3, r: '15', rest: 60 }, { x: 'sideplank', s: 2, r: '30 s each side', rest: 45, log: 't' }, { x: 'pallof', s: 2, r: '10 each side', rest: 45 }, { x: 'bike', s: 1, r: '15 min easy', log: 'min' }] });
+    { x: 'adduct', s: 3, r: '12–15', rest: 45, n: 'No machine? Side-lying adduction: lie on your side, top foot planted in front, and lift the bottom leg.' }, { x: 'clam', s: 2, r: '15 each side', rest: 45 }, { x: 'calf_seated', s: 3, r: '15', rest: 60 }, { x: 'tibraise', s: 2, r: '15–20', rest: 45 }, { x: 'sideplank', s: 2, r: '30 s each side', rest: 45, log: 't' }] });
 day('k1_bike', { t: 'Isometrics and easy cardio', f: 'About 45 min', warm: null, cool: false,
   items: [ISO(), { x: 'bike', s: 1, r: '30–40 min easy (or swim)', log: 'min', n: 'Seat high enough that the knee is only slightly bent at the bottom. A higher seat loads the tendon less.' }] });
 day('k1_walk', { t: 'Isometrics and a long walk', f: 'About 60 min', warm: null, cool: false, items: [ISO(3), { x: 'walk', s: 1, r: '40–60 min, flat route', log: 'min' }] });
@@ -2980,10 +2996,10 @@ day('k1_gate', { t: 'Rest and gate check', f: 'About 20 min', warm: null, cool: 
 day('k2_hsrA', { t: 'Heavy slow legs A', f: 'About 60 min', warm: 'knee', cool: 'gen',
   intro: 'Heavy slow resistance rebuilds tendon strength. Every rep takes 6 s: 3 s up, 3 s down. The weight goes up as the reps come down each week.',
   items: [ISO(3), HSR('legpress', 'Feet mid-platform. Depth to about 90° of knee bend if the pain rule allows.'), HSR('hack', 'Or a Smith-machine or goblet squat. Same tempo.'),
-    { x: 'curl_seated', s: 3, r: '10–12', rest: 60, rpe: '8' }, { x: 'calf_stand', s: 3, r: '10–12, 2 s pause at the bottom', rest: 60, rpe: '8' }, { x: 'abduct', s: 3, r: '15', rest: 45 }, { x: 'copen', s: 2, r: '20 s each side', rest: 45, log: 't' }] });
+    { x: 'curl_seated', s: 3, r: '10–12', rest: 60, rpe: '8' }, { x: 'calf_stand', s: 3, r: '10–12, 2 s pause at the bottom', rest: 60, rpe: '8' }, { x: 'abduct', s: 3, r: '15', rest: 45 }, { x: 'copen', s: 2, r: '20 s each side', rest: 45, log: 't' }, { x: 'kneedrive', s: 2, r: '10 each leg', rest: 45 }] });
 day('k2_hsrB', { t: 'Heavy slow legs B', f: 'About 60 min', warm: 'knee', cool: 'gen',
   items: [ISO(3), HSR('bss', 'Each leg. Back foot on a bench, dumbbells by your sides.'), HSR('legext', 'Start with the bend limited to about 60°, then use more range as it settles.'),
-    { x: 'slrdl', s: 3, r: '10 each leg', rest: 60, rpe: '7–8' }, { x: 'calf_sl', s: 3, r: '12–15 each leg', rest: 60 }, { x: 'hipthrust', s: 3, r: '10', rest: 90, rpe: '8' }, { x: 'sideplank', s: 2, r: '30–45 s each side', rest: 45, log: 't' }] });
+    { x: 'slrdl', s: 3, r: '10 each leg', rest: 60, rpe: '7–8' }, { x: 'hipthrust', s: 3, r: '10', rest: 90, rpe: '8' }, { x: 'adduct', s: 2, r: '12–15', rest: 45, n: 'No machine? Side-lying adduction: lie on your side, top foot planted in front, and lift the bottom leg.' }, { x: 'calf_seated', s: 3, r: '12–15', rest: 60, rpe: '8' }, { x: 'tibraise', s: 2, r: '15–20', rest: 45 }] });
 day('k2_bike', { t: 'Isometrics and easy cardio', f: 'About 45 min', warm: null, cool: false, items: [ISO(), { x: 'bike', s: 1, r: '30–45 min easy (or swim)', log: 'min' }] });
 day('k2_long', { t: 'Long easy cardio', f: '45–60 min', warm: null, cool: false, items: [ISO(3), { x: 'bike', s: 1, r: '45–60 min easy, or a brisk walk', log: 'min' }] });
 day('k2_gate', { t: 'Rest and gate check', f: 'About 20 min', warm: null, cool: false, rest: true, kgate: 'k2',
@@ -3001,10 +3017,10 @@ day('k3_plyo', { t: 'Spring: hops and tendon load', f: 'About 45 min', warm: 'kn
     { x: 'decline', s: 3, r: '10 each leg, 3 s down', rest: 60 }, { x: 'calf_sl', s: 3, r: '15 each leg', rest: 60 }, { x: 'sideplank', s: 2, r: '45 s each side', rest: 45, log: 't' }] });
 day('k3_strA', { t: 'Strength A', f: 'About 55 min', warm: 'knee', cool: 'gen',
   items: [{ x: 'legpress', s: 4, r: '6–8', rest: 150, rpe: '8', main: true, n: '2 s down, controlled up. ' + KPAIN_N }, { x: 'bss', s: 3, r: '8 each leg', rest: 90, rpe: '8' },
-    { x: 'slrdl', s: 3, r: '8 each leg', rest: 60, rpe: '8' }, { x: 'calf_sl', s: 3, r: '10–12 each leg, holding a dumbbell', rest: 60 }, { x: 'copen', s: 2, r: '20–30 s each side', rest: 45, log: 't' }, { x: 'plank', s: 2, r: '45 s', rest: 45, log: 't' }] });
+    { x: 'slrdl', s: 3, r: '8 each leg', rest: 60, rpe: '8' }, { x: 'hipthrust', s: 3, r: '8–10', rest: 90, rpe: '8' }, { x: 'calf_sl', s: 3, r: '10–12 each leg, holding a dumbbell', rest: 60 }, { x: 'abduct', s: 2, r: '15', rest: 45 }, { x: 'copen', s: 2, r: '20–30 s each side', rest: 45, log: 't' }] });
 day('k3_strB', { t: 'Strength B', f: 'About 50 min', warm: 'knee', cool: 'gen',
   items: [{ x: 'hack', s: 4, r: '6–8', rest: 150, rpe: '8', main: true, n: '2 s down. ' + KPAIN_N }, { x: 'stepdown', s: 3, r: '10 each leg, 3 s down', rest: 60 }, { x: 'nordic', s: 3, r: '4–6', rest: 90 },
-    { x: 'calf_seated', s: 3, r: '12–15', rest: 60 }, { x: 'sideabd', s: 2, r: '15 each side', rest: 45 }, { x: 'pallof', s: 2, r: '10 each side', rest: 45 }] });
+    { x: 'adduct', s: 2, r: '12–15', rest: 45, n: 'No machine? Side-lying adduction: lie on your side, top foot planted in front, and lift the bottom leg.' }, { x: 'calf_seated', s: 3, r: '12–15', rest: 60 }, { x: 'kneedrive', s: 2, r: '10 each leg', rest: 45 }, { x: 'tibraise', s: 2, r: '15–20', rest: 45 }] });
 day('k3_gate', { t: 'Rest and gate check', f: 'About 20 min', warm: null, cool: false, rest: true, kgate: 'k3',
   intro: 'Check the Spring gate below. All ticked: Run base starts tomorrow with continuous easy runs. Not yet: repeat the last week.', items: [ISO(3)] });
 
@@ -3012,10 +3028,11 @@ day('k3_gate', { t: 'Rest and gate check', f: 'About 20 min', warm: null, cool: 
 day('k_strA', { t: 'Runner’s strength A', f: 'About 50 min', warm: 'knee', cool: 'gen',
   intro: 'Strength keeps the tendon and your legs ahead of the running. Do it on easy days, never the day before a long run.',
   items: [{ x: 'bss', s: 3, r: '6–8 each leg', rest: 120, rpe: '8', main: true }, { x: 'legpress', s: 3, r: '6–8', rest: 120, rpe: '8' }, { x: 'slrdl', s: 3, r: '8 each leg', rest: 60, rpe: '8' },
-    { x: 'calf_sl', s: 3, r: '8–12 each leg, heavy', rest: 60, rpe: '8' }, { x: 'hipthrust', s: 3, r: '8', rest: 90, rpe: '8' }, { x: 'copen', s: 2, r: '30 s each side', rest: 45, log: 't' }] });
+    { x: 'hipthrust', s: 3, r: '8', rest: 90, rpe: '8' }, { x: 'calf_sl', s: 3, r: '8–12 each leg, heavy', rest: 60, rpe: '8' }, { x: 'abduct', s: 2, r: '12–15', rest: 45 }, { x: 'copen', s: 2, r: '30 s each side', rest: 45, log: 't' }] });
 day('k_strB', { t: 'Runner’s strength B', f: 'About 45 min', warm: 'knee', cool: 'gen',
   items: [ISO(3, 'Keep these going while the tendon is still getting used to running. Skip them once your knee has been quiet for a month.'), { x: 'decline', s: 3, r: '8–10 each leg, 3 s down, holding a dumbbell', rest: 60 },
-    { x: 'nordic', s: 3, r: '4–6', rest: 90 }, { x: 'legext', s: 3, r: '10–12, 3 s down', rest: 60, rpe: '8' }, { x: 'pogo', s: 2, r: '20', rest: 60 }, { x: 'sideplank', s: 2, r: '45 s each side', rest: 45, log: 't' }] });
+    { x: 'nordic', s: 3, r: '4–6', rest: 90 }, { x: 'legext', s: 3, r: '10–12, 3 s down', rest: 60, rpe: '8' }, { x: 'calf_seated', s: 3, r: '10–12, heavy', rest: 60, rpe: '8' },
+    { x: 'kneedrive', s: 2, r: '10 each leg', rest: 45 }, { x: 'tibraise', s: 2, r: '15–20', rest: 45 }, { x: 'pogo', s: 2, r: '20', rest: 60 }] });
 day('kxt', { t: 'Cross-train', f: '30–45 min', warm: null, cool: false, items: [{ x: 'bike', s: 1, r: '30–45 min easy, or swim', log: 'min' }] });
 
 const B_EASY = [20, 25, 30, 25, 30, 35, 40, 30], B_LONG = [30, 35, 40, 35, 45, 50, 60, 50];
@@ -3042,10 +3059,11 @@ const MP_LONG = M_LONG.map((k, i) => `${k} km easy` + ([8, 9, 10, 12, 14].includ
 day('k6_q', { t: 'Quality run', f: '60–75 min', warm: 'krun', cool: 'gen', intro: '15 min easy first and 10 min easy to finish. Amber knee: run it all easy.', items: [RUN('tempo', M_Q, 'Marathon pace is the pace you plan to race. Half-marathon pace is a little quicker, 10K pace quicker again.')] });
 day('k6_easyS', { t: 'Easy run and strength', f: '75–90 min', warm: 'krun', cool: 'gen',
   items: [RUN('run', M_EASY.map(m => `${m} min easy`), KPAIN_N), { x: 'bss', s: 3, r: '6–8 each leg', rest: 90, rpe: '8' }, { x: 'slrdl', s: 2, r: '8 each leg', rest: 60, rpe: '8' },
-    { x: 'calf_sl', s: 3, r: '10–12 each leg, heavy', rest: 60, rpe: '8' }, { x: 'copen', s: 2, r: '30 s each side', rest: 45, log: 't' }] });
+    { x: 'hipthrust', s: 2, r: '8', rest: 90, rpe: '8' }, { x: 'calf_sl', s: 3, r: '10–12 each leg, heavy', rest: 60, rpe: '8' }, { x: 'abduct', s: 2, r: '12–15', rest: 45 }, { x: 'copen', s: 2, r: '30 s each side', rest: 45, log: 't' }] });
 day('k6_mid', { t: 'Medium-long run', f: '8–16 km', warm: 'krun', cool: 'gen', items: [RUN('run', M_MID.map((k, i) => `${k} km easy` + (i >= 8 && i % 4 !== 3 && i < 16 ? ', last 3 km at marathon pace' : '')), KPAIN_N)] });
-day('k6_fri', { t: 'Tendon care and mobility', f: 'About 25 min, or rest', warm: null, cool: 'gen',
-  items: [ISO(3), { x: 'decline', s: 2, r: '10 each leg, 3 s down', rest: 60 }, { x: 'pogo', s: 2, r: '20', rest: 60 }, { x: 'sideplank', s: 2, r: '45 s each side', rest: 45, log: 't' }] });
+day('k6_fri', { t: 'Tendon care and the smaller muscles', f: 'About 30 min, or rest', warm: null, cool: 'gen',
+  items: [ISO(3), { x: 'decline', s: 2, r: '10 each leg, 3 s down', rest: 60 }, { x: 'nordic', s: 2, r: '4–6', rest: 90 }, { x: 'calf_seated', s: 2, r: '12–15', rest: 60 },
+    { x: 'kneedrive', s: 2, r: '10 each leg', rest: 45 }, { x: 'tibraise', s: 2, r: '15–20', rest: 45 }, { x: 'pogo', s: 2, r: '20', rest: 60 }] });
 day('k6_easy', { t: 'Easy run', f: '30–55 min', warm: 'krun', cool: 'gen', items: [RUN('run', M_EASY.map((m, i) => `${Math.max(20, m - 10)} min easy` + (i === 17 ? ', then 3 × 20 s strides' : '')), 'Easy, the day before your long run.')] });
 day('k6_long', { t: 'Long run', f: '16–32 km', warm: 'krun', cool: 'gen', items: [RUN('longrun', MP_LONG, 'Fuel as on race day: 30–60 g of carbohydrate an hour from about 40 min.')] });
 day('k6_race', { t: 'Race day: marathon', f: '42.2 km', warm: 'krun', cool: false,
@@ -3167,9 +3185,10 @@ day('tr_cond', { t: 'Travel conditioning: Cindy', f: 'About 30 min', warm: 'trav
     { x: 'hangknee', s: 3, r: '10–15', rest: 45, log: 'r' }, { x: 'sideplank', s: 2, r: '30–45 s each side', rest: 30, log: 't' }] });
 day('tr_rest', { t: 'Travel rest day', f: 'Walk and stretch', warm: null, cool: false, rest: true,
   intro: 'A real rest day. Walk to explore, sleep well, and keep protein high: about 1.6–2.2 g per kg of body weight.', items: [{ x: 'walk', s: 1, r: '30–60 min on foot', log: 'min' }] });
-day('trk_str', { t: 'Travel knee strength', f: 'About 40 min', warm: 'trav', cool: false,
+day('trk_str', { t: 'Travel knee strength', f: 'About 45 min', warm: 'trav', cool: false,
   items: [ISO(5, 'Band around a bed leg or a post, or a wall sit. Pain 3/10 or less.'), { x: 'bss', s: 3, r: '8–12 each leg, 3 s down', rest: 90, log: 'r', n: 'Back foot on a chair. Backpack for load once the plan has you past Settle.' },
-    { x: 'stepdown', s: 3, r: '10 each leg, 3 s down', rest: 60 }, { x: 'calf_sl', s: 3, r: '15–20 each leg', rest: 45, log: 'r' }, { x: 'slbridge', s: 3, r: '12 each leg', rest: 45 }, { x: 'sideplank', s: 2, r: '30–45 s each side', rest: 30, log: 't' }] });
+    { x: 'slrdl', s: 3, r: '10 each leg', rest: 60, log: 'r', n: 'Backpack in the opposite hand.' }, { x: 'stepdown', s: 3, r: '10 each leg, 3 s down', rest: 60 }, { x: 'calf_sl', s: 3, r: '15–20 each leg', rest: 45, log: 'r' }, { x: 'calf_seated', s: 2, r: '20–25, sitting on a chair, backpack on your knees', rest: 45, log: 'r' },
+    { x: 'copen', s: 2, r: '20 s each side, on a bed or sofa', rest: 45, log: 't' }, { x: 'sideabd', s: 2, r: '15 each side', rest: 45, log: 'r' }, { x: 'tibraise', s: 2, r: '15–20', rest: 45 }, { x: 'kneedrive', s: 2, r: '10 each leg, band around the feet', rest: 45 }] });
 day('trk_run', { t: 'Travel run or walk', f: '30–60 min', warm: 'krun', cool: false,
   items: [ISO(3), { x: 'run', s: 1, r: 'From Run base on: your plan’s easy-run length, flat and easy. Before that: 30–45 min brisk walk, or your current walk-run step.', log: 'run' }] });
 const TRAVEL = { gym: ['tr_up', 'tr_low', 'tr_cond', 'tr_rest'], knee: ['trk_str', 'trk_run', 'trk_str', 'trk_run', 'tr_rest'] };
@@ -3756,6 +3775,7 @@ const TRAVEL_TIPS = ['Train at your usual gym time: keeping the rhythm makes the
     if (pd.deload) h += `<div class="banner deload sec" style="margin-top:14px"><b>Deload week.</b> Same exercises with fewer sets (already reduced below), RPE 6, no drop sets, sprints at 80%.</div>`;
     if (T.test) h += `<div class="banner test" style="margin-top:14px"><b>Benchmark day.</b> Warm up well, test once, and log the results in Progress too.</div>`;
     if (T.intro) h += `<p class="muted" style="margin:14px 0 0">${esc(T.intro)}</p>`;
+    if (knee && !T.rest) { const gs = legGroups(T.items); if (gs.length > 1) h += `<p class="small" style="margin:10px 0 0"><b>Works:</b> ${gs.map(g => esc(g[1])).join(' · ')}</p>`; }
     if (pd.flex) h += weekPick(pd, date);
     if (T.kgate) h += kneeGate(T.kgate, date);
     if (pd.phase === 'n0') h += `<div class="banner calm" style="margin-top:14px"><b>Calm phase, no gym yet.</b> Restart is set for ${esc(fmtLong(pd.restart))}${pd.toGo === 1 ? ' (tomorrow)' : ` (in ${pd.toGo} days)`}. The Calm gate on the Back Care tab moves it.</div>`;
@@ -4071,6 +4091,12 @@ const TRAVEL_TIPS = ['Train at your usual gym time: keeping the rhythm makes the
       ids = [...new Set(P.week)];
       if (P.test) ids.push(P.test.day);
       if (P.race) ids.push(P.race);
+      if (S.mode === 'knee') {
+        const wkItems = P.week.flatMap(d => D[d].items);
+        h += `<div class="card sec tblwrap"><h3 style="margin-bottom:6px">Every lower-body muscle, every week</h3><table class="tbl"><thead><tr><th>Muscle group</th><th>Trained with</th></tr></thead><tbody>` +
+          LEG_GROUPS.map(([g, n]) => { const xs = [...new Set(wkItems.filter(it => (LEG_MAP[it.x] || []).includes(g)).map(it => EX[it.x].n))];
+            return `<tr><td>${esc(n)}</td><td>${xs.length ? esc(xs.join(', ')) : '<span class="tiny">Not this phase</span>'}</td></tr>`; }).join('') + `</tbody></table></div>`;
+      }
     }
     h += `<div class="stack sec">` + ids.filter(d => !D[d].rest).map(d => sessionDetails(D[d], id)).join('') + '</div>';
     h += id === 'n0' ? `<p class="tiny sec">Every Calm day starts with nerve care: the extension sequence and the one nerve glide your physio picked.</p>`
