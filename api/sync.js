@@ -12,9 +12,11 @@
  * Modes: back, strength, neck. Merge rule (same as the client): newer `u` wins per day record and per
  * profile. A day whose `u` is not newer than the mode's reset timestamp is ignored, so a device that
  * has not seen a reset yet cannot push deleted days back.
+ * Pages from before second sessions and short weeks existed don't send `cv`. If such a page overwrites a
+ * record it last saw without those fields (KEEP), the stored ones are kept, so an old open tab can't drop them.
  *
  * GET  /api/sync?v=n  -> { exists:false, v:0 } | { v, unchanged:true } | { exists:true, v, modes, reset }
- * POST /api/sync      body { modes?: { [mode]: { profile?, days?: { [date]: rec } } }, reset?: { [mode]: ts } }
+ * POST /api/sync      body { cv?: 2, modes?: { [mode]: { profile?, days?: { [date]: rec } } }, reset?: { [mode]: ts } }
  *                     -> { v, written }
  * Rate limit: 120 requests per minute per IP (hashed). Responses are never cached. Same-origin only. */
 const crypto = require('node:crypto');
@@ -25,6 +27,13 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o) && Object.getPrototypeOf(o) === Object.prototype;
 const uOf = s => { try { const o = s == null ? null : JSON.parse(s); return o && typeof o.u === 'number' ? o.u : 0; } catch (e) { return 0; } };
+// Fields an older page doesn't know: a day's further sessions, a combined session's exercises and week; the chosen training days.
+const KEEP = { day: ['more', 'mix', 'wk', 'on'], prof: ['wk', 'wkn'] };
+function keepNew(json, old, fields) {
+  const o = parse(old); if (!isObj(o) || !fields.some(f => o[f] !== undefined)) return json;
+  const n = JSON.parse(json); fields.forEach(f => { if (n[f] === undefined && o[f] !== undefined) n[f] = o[f]; });
+  const s = JSON.stringify(n); return Buffer.byteLength(s) > MAX_REC ? json : s;
+}
 const parse = s => { try { return s == null ? null : JSON.parse(s); } catch (e) { return null; } };
 const hashToObj = (arr, json) => { const o = {}; for (let i = 0; arr && i < arr.length; i += 2) o[arr[i]] = json ? parse(arr[i + 1]) : arr[i + 1]; return o; };
 class HttpErr extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
@@ -132,7 +141,7 @@ module.exports = async (req, res) => {
     }
 
     // POST: fetch exactly the stored values we need, then write only what is newer.
-    const items = validate(await readBody(req));
+    const body = await readBody(req), items = validate(body), old = !(body.cv >= 2);
     const reads = [];
     items.forEach(e => {
       e.ri = reads.length; reads.push(['HGET', K + 'reset', e.mode]);
@@ -147,9 +156,9 @@ module.exports = async (req, res) => {
         writes.push(['DEL', K + 'days:' + e.mode], ['HSET', K + 'reset', e.mode, String(e.reset)]);
         resetTs = e.reset; wiped = true; written++;
       }
-      if (e.profile && uOf(e.profile) > uOf(got[e.rp])) { writes.push(['HSET', K + 'prof', e.mode, e.profile]); written++; }
+      if (e.profile && uOf(e.profile) > uOf(got[e.rp])) { writes.push(['HSET', K + 'prof', e.mode, old && !wiped ? keepNew(e.profile, got[e.rp], KEEP.prof) : e.profile]); written++; }
       const hs = [];
-      e.days.forEach(([d, s, u], i) => { const old = wiped ? 0 : uOf(got[e.rd][i]); if (u > resetTs && u > old) hs.push(d, s); });
+      e.days.forEach(([d, s, u], i) => { const was = wiped ? 0 : uOf(got[e.rd][i]); if (u > resetTs && u > was) hs.push(d, old && !wiped ? keepNew(s, got[e.rd][i], KEEP.day) : s); });
       if (hs.length) { writes.push(['HSET', K + 'days:' + e.mode, ...hs]); written += hs.length / 2; }
     });
     let v;
