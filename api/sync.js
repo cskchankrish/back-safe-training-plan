@@ -108,6 +108,7 @@ function validate(b) {
 module.exports = async (req, res) => {
   const cfg = { url: process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN };
   try {
+    if (req.method !== 'GET') return send(res, 403, { error: 'read_only_test_copy' }); // throwaway test branch: never writes a log
     if (req.method !== 'GET' && req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return send(res, 405, { error: 'method_not_allowed' }); }
     if (!cfg.url || !cfg.token) return send(res, 503, { error: 'sync_not_configured' });
     const id = codeId(req), K = 'sync:' + id + ':';

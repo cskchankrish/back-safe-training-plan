@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>Phone check</title><body style="font:14px sans-serif;margin:8px"><h1 id="st">running</h1><pre id="out" style="white-space:pre-wrap"></pre><div id="fr"></div>
+<script>
+const q = new URLSearchParams(location.search), out = document.getElementById('out'), st = document.getElementById('st'), fr = document.getElementById('fr');
+const add = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }, today = new Date().toISOString().slice(0, 10);
+const sleep = ms => new Promise(r => setTimeout(r, ms)), em = () => ({ profile: {}, days: {} });
+function seed(mode, o = {}) { // made-up log
+  const days = { '2026-11-15': { sets: {}, chk: {}, u: 1, skip: true } }, S = [['bikesprint', 6, 'x'], ['incbb', 4], ['hack', 4], ['incdb', 3]];
+  if (!o.empty) S.forEach(([x, n], i) => { days[add('2026-12-29', i)] = { sets: { ['0:' + x]: Array.from({ length: n }, () => ['42.5', '12', true]) }, chk: {}, u: 1000 + i, pick: i, done: true, doneAt: Date.parse(add('2026-12-29', i) + 'T13:00:00Z'), pb: 2, pa: 2, lg: 'none' }; });
+  const P = { calmStart: '2026-10-10', calm: true, u: 5, anim: false, barGate: {}, gate: {}, ladder: { bext: 2, sext: 2, neck: 1 }, bench: {}, calmGate: {}, wk: o.n ? { '2026-12-28': { n: o.n, on: [4, 6] } } : undefined };
+  const modes = { back: em(), strength: em(), neck: em(), knee: em() }; modes[mode] = { profile: Object.assign(P, { startDate: mode === 'back' ? '2026-10-30' : '2026-10-05' }), days: mode === 'back' ? days : {} };
+  localStorage.setItem('rebuild-build.v2', JSON.stringify({ activeMode: mode, modes })); localStorage.removeItem('rebuild-build.sync');
+}
+async function frame(file, w, h, scale) {
+  fr.innerHTML = ''; const f = document.createElement('iframe'); f.style.cssText = `width:${w}px;height:${h}px;border:1px solid #888`; f.src = file; fr.appendChild(f);
+  await new Promise(r => f.onload = r); const d = f.contentDocument; if (scale !== 1) { const s = d.createElement('style'); s.textContent = `html{font-size:${scale * 100}%!important}`; d.head.appendChild(s); }
+  try { await Promise.race([f.contentWindow.document.fonts.ready, sleep(1500)]); } catch (e) {} await sleep(150); return f;
+}
+// text that is cut off or runs past the screen
+function audit(f, where, bad) {
+  const d = f.contentDocument, W = f.contentWindow, vw = d.documentElement.clientWidth, sheet = d.querySelector('#sheet:not([hidden])'), root = sheet || d.body;
+  const okScroll = '.phasepick,.filters,.tblwrap,svg,.timer'; const walk = d.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = walk.nextNode())) {
+    if (!n.data.trim()) continue; const p = n.parentElement; if (p.closest(okScroll) || p.closest('[hidden]')) continue; const r = d.createRange(); r.selectNodeContents(n);
+    const rs = [...r.getClientRects()].filter(b => b.width > 0); if (!rs.length) continue; const right = Math.max(...rs.map(b => b.right)); let lim = vw;
+    for (let a = p; a && a !== d.body; a = a.parentElement) { const o = W.getComputedStyle(a).overflowX; if (o !== 'visible' || a.matches('.card,.wk,.btn,.chip,.tile,.seg button,.sestabs button,.dchip')) lim = Math.min(lim, a.getBoundingClientRect().right); }
+    if (right > lim + 1) { const c = p.closest('[class]'), k = (c ? c.className.toString().split(' ').slice(0, 2).join('.') : p.tagName) + (p.closest('.ex') ? ' in .ex' : ''); (bad[k] = bad[k] || []).push(`${where}: "${n.data.trim().slice(0, 60)}" by ${Math.round(right - lim)}px`); }
+  }
+  if (d.documentElement.scrollWidth > vw + 1) (bad.page = bad.page || []).push(`${where}: page ${d.documentElement.scrollWidth - vw}px wider than the screen`);
+}
+async function tour(file, mode, w, scale, n) {
+  seed(mode, { n }); const f = await frame(file, w, 780, scale), d = f.contentDocument, bad = {}; let states = 0; const A = s => { states++; d.querySelectorAll('details').forEach(x => x.open = true); audit(f, s, bad); };
+  const click = s => { const e = d.querySelector(s); if (e) e.click(); return !!e; };
+  for (let i = 0; i < 60; i++) { A('day+' + i); if (!click('[data-nav="1"]')) break; }
+  click('[data-tab="today"]'); click('[data-nav="0"]');
+  if (click('[data-act="weekdays"]')) { A('week sheet'); click('#sheet [data-wkn="5"]'); A('week sheet 5'); click('#sheet [data-act="close"]'); }
+  for (const t of ['plan', 'care', 'lib', 'prog']) { if (!click(`[data-tab="${t}"]`)) continue; A(t); if (t === 'plan') for (const b of [...d.querySelectorAll('[data-plan]')].map(x => x.dataset.plan).filter((x, i, a) => a.indexOf(x) === i)) { click(`.phasepick [data-plan="${b}"]`); A('plan ' + b); } }
+  click('[data-act="settings"]'); A('settings'); click('#sheet [data-act="close"]'); return { bad, states };
+}
+(async () => {
+  if (q.get('show')) { seed(q.get('mode') || 'back', { n: +q.get('n') || 0 }); const ws = (q.get('w') || '360').split(',').map(Number), sc = +(q.get('scale') || 1), h = +(q.get('h') || 760); fr.style.cssText = 'display:flex;gap:12px;align-items:flex-start';
+    for (const w of ws) { const f = document.createElement('iframe'); f.style.cssText = `width:${w}px;height:${h}px;border:1px solid #888;flex:none`; f.src = q.get('show'); fr.appendChild(f); await new Promise(r => f.onload = r); const d = f.contentDocument; if (sc !== 1) { const s = d.createElement('style'); s.textContent = `html{font-size:${sc * 100}%!important}`; d.head.appendChild(s); } await sleep(500);
+      for (const c of (q.get('click') || '').split(';').filter(Boolean)) { const e = d.querySelector(c); if (e) e.click(); await sleep(80); } const y = q.get('to') && d.querySelector(q.get('to')); if (y) y.scrollIntoView({ block: 'start' }); f.contentWindow.scrollBy(0, +(q.get('y') || 0)); }
+    document.querySelector('h1').style.display = 'none'; st.textContent = 'shown'; return; }
+  const file = q.get('file') || 'index.html', lines = []; let total = 0;
+  for (const mode of (q.get('modes') || 'back').split(',')) for (const scale of (q.get('scales') || '1').split(',').map(Number)) for (const w of (q.get('widths') || '360').split(',').map(Number)) for (const n of (q.get('ns') || '0').split(',').map(Number)) {
+    const { bad, states } = await tour(file, mode, w, scale, n), ks = Object.keys(bad), c = ks.reduce((a, k) => a + bad[k].length, 0); total += c;
+    lines.push(`${mode} ${w}px text ${scale}x days ${n || 'full'}: ${states} screens, ${c} cut off`); ks.forEach(k => lines.push(`    ${k}: ${bad[k].length}, e.g. ${bad[k].slice(0, 2).join(' | ')}`)); out.textContent = lines.join('\n'); }
+  st.textContent = `done, ${total} cut off in ${file}`; fr.innerHTML = '';
+})().catch(e => { st.textContent = 'error ' + e.message; });
+</script>
